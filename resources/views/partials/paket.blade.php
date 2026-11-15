@@ -60,17 +60,17 @@
                     <div class="compact-card">
                         <div class="compact-left">
                             <div class="compact-badge">SPARK 150</div>
-                            <div class="compact-price">Rp 309.690</div>
+                            <div class="compact-price">Rp 265.290</div>
                             <div class="compact-sub">Harga per bulan</div>
                             <div class="compact-detail">
                                 ✔ Smart TV & CCTV <br>
                                 ✔ Streaming ultra HD <br>
                                 ✔ Hingga 15 perangkat
                             </div>
-                            <a href="https://wa.me/6283176405868?text=Halo Admin XLHome, saya ingin pasang paket 350 Mbps" class="compact-btn">Pasang Sekarang</a>
+                            <a href="https://wa.me/6283176405868?text=Halo Admin XLHome, saya ingin pasang paket 300 Mbps" class="compact-btn">Pasang Sekarang</a>
                         </div>
                         <div class="speed-circle">
-                            <span class="speed-number">350</span>
+                            <span class="speed-number">300</span>
                             <span class="speed-text">Mbps</span>
                         </div>
                     </div>
