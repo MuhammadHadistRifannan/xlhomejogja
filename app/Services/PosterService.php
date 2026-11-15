@@ -14,7 +14,7 @@ class PosterService
                 'label'       => 'Logo Website',
                 'section'     => 'Navbar / Header',
                 'description' => 'Logo yang tampil di navbar atas. Rekomendasi: PNG transparan, rasio horizontal (misal 200×60px).',
-                'default'     => '',   // kosong = pakai teks "Xl | Satu" bawaan
+                'default'     => '',   // kosong = pakai teks "Xl | Home" bawaan
                 'is_logo'     => true,
             ],
             'site_favicon' => [
