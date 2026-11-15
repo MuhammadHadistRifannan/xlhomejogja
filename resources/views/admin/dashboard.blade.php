@@ -103,6 +103,12 @@
                     $logoSlot  = $slots[$logoKey];
                     $logoIsCustom = !empty($saved[$logoKey]);
                     $logoUrl   = $logoIsCustom ? $saved[$logoKey] : '';
+                    if ($logoUrl && str_starts_with($logoUrl, '/uploads/')) {
+                        $cleanP = explode('?', $logoUrl)[0];
+                        if (file_exists(public_path(ltrim($cleanP, '/')))) {
+                            $logoUrl = $cleanP . '?v=' . filemtime(public_path(ltrim($cleanP, '/')));
+                        }
+                    }
                 @endphp
                 <div class="bg-slate-950/60 border border-cyan-500/30 rounded-2xl p-5 hover:border-cyan-400/50 transition duration-200 flex flex-col justify-between">
                     <div>

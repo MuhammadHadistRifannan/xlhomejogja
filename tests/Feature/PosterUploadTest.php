@@ -3,8 +3,8 @@
 namespace Tests\Feature;
 
 use App\Services\PosterService;
+use App\Services\TestimonialService;
 use Illuminate\Http\UploadedFile;
-use Illuminate\Support\Facades\File;
 use Tests\TestCase;
 
 class PosterUploadTest extends TestCase
@@ -14,7 +14,7 @@ class PosterUploadTest extends TestCase
         parent::setUp();
         // Bersihkan direktori upload test jika ada
         $uploadDir = public_path('uploads/posters');
-        if (!is_dir($uploadDir)) {
+        if (! is_dir($uploadDir)) {
             mkdir($uploadDir, 0755, true);
         }
     }
@@ -112,12 +112,28 @@ class PosterUploadTest extends TestCase
         $response->assertRedirect(route('admin.dashboard'));
         $this->assertEquals('https://example.com/custom-coverage-banner.webp', PosterService::get('coverage_banner'));
 
-        $testis = \App\Services\TestimonialService::all();
+        $testis = TestimonialService::all();
         $this->assertEquals('Budi Santoso', $testis[0]['name']);
         $this->assertEquals('Koneksi mantap tanpa gangguan!', $testis[0]['text']);
 
         // Reset
         PosterService::set('coverage_banner', null);
         @unlink(storage_path('app/testimonials.json'));
+    }
+
+    public function test_navbar_responsive_elements_and_mobile_menu(): void
+    {
+        $response = $this->get('/');
+        $response->assertStatus(200);
+
+        // Responsive navbar structure
+        $response->assertSee('id="btnMenu"', false);
+        $response->assertSee('id="navLine1"', false);
+        $response->assertSee('id="navLine2"', false);
+        $response->assertSee('id="navLine3"', false);
+        $response->assertSee('id="mobileNav"', false);
+        $response->assertSee('Navigasi Desktop');
+        $response->assertSee('Navigasi Mobile');
+        $response->assertSee('left: 0; right: 0; width: 100%;');
     }
 }
