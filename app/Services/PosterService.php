@@ -11,18 +11,18 @@ class PosterService
     {
         return [
             'site_logo' => [
-                'label'       => 'Logo Website',
-                'section'     => 'Navbar / Header',
+                'label' => 'Logo Website',
+                'section' => 'Navbar / Header',
                 'description' => 'Logo yang tampil di navbar atas. Rekomendasi: PNG transparan, rasio horizontal (misal 200×60px).',
-                'default'     => '',   // kosong = pakai teks "Xl | Home" bawaan
-                'is_logo'     => true,
+                'default' => '',   // kosong = pakai teks "Xl | Home" bawaan
+                'is_logo' => true,
             ],
             'site_favicon' => [
-                'label'       => 'Favicon (Icon Tab Browser)',
-                'section'     => 'Navbar / Header',
+                'label' => 'Favicon (Icon Tab Browser)',
+                'section' => 'Navbar / Header',
                 'description' => 'Ikon kecil di tab browser & bookmark. Upload PNG transparan ukuran 32×32 atau 64×64px agar hasilnya bersih tanpa background.',
-                'default'     => '',
-                'is_logo'     => true,
+                'default' => '',
+                'is_logo' => true,
             ],
             'hero_banner' => [
                 'label' => 'Banner Promo Hero',
@@ -61,42 +61,42 @@ class PosterService
                 'default' => 'https://www.image2url.com/r2/default/images/1779505591349-bf0822dd-4463-4b8a-a8a5-7e93b6c154c2.png',
             ],
             'coverage_banner' => [
-                'label'       => 'Banner Bawah Cek Coverage',
-                'section'     => 'Coverage Area',
-                'description' => 'Banner promosi yang tampil tepat di bawah form Cek Coverage Area.',
-                'default'     => 'https://www.image2url.com/r2/default/images/1786067794115-ed971ec7-9db8-4211-8959-bba7013ab18a.png',
+                'label' => 'Banner Coverage Area',
+                'section' => 'Coverage Area',
+                'description' => 'Banner promosi yang tampil di samping/bawah form Cek Coverage Area.',
+                'default' => 'https://www.image2url.com/r2/default/images/1786067794115-ed971ec7-9db8-4211-8959-bba7013ab18a.png',
             ],
             'video_1_file' => [
-                'label'       => 'File / URL Video 1',
-                'section'     => 'Video Experience',
+                'label' => 'File / URL Video 1',
+                'section' => 'Video Experience',
                 'description' => 'Video vertikal (format 9:16) untuk video player 1. Format MP4/WebM maks 64MB atau URL video.',
-                'default'     => 'https://files.catbox.moe/zh4n91.mp4',
-                'type'        => 'video',
-                'is_video'    => true,
+                'default' => 'https://files.catbox.moe/zh4n91.mp4',
+                'type' => 'video',
+                'is_video' => true,
             ],
             'video_1_poster' => [
-                'label'       => 'Poster Thumbnail Video 1',
-                'section'     => 'Video Experience',
+                'label' => 'Poster Thumbnail Video 1',
+                'section' => 'Video Experience',
                 'description' => 'Thumbnail cover sebelum video 1 diputar.',
-                'default'     => 'https://www.image2url.com/r2/default/images/1792124537502-e932d28b-c9c8-4558-80c9-16a95b15faaf.png',
-                'type'        => 'image',
-                'is_video'    => true,
+                'default' => 'https://www.image2url.com/r2/default/images/1792124537502-e932d28b-c9c8-4558-80c9-16a95b15faaf.png',
+                'type' => 'image',
+                'is_video' => true,
             ],
             'video_2_file' => [
-                'label'       => 'File / URL Video 2',
-                'section'     => 'Video Experience',
+                'label' => 'File / URL Video 2',
+                'section' => 'Video Experience',
                 'description' => 'Video vertikal (format 9:16) untuk video player 2. Format MP4/WebM maks 64MB atau URL video.',
-                'default'     => 'https://files.catbox.moe/g4dulh.mp4',
-                'type'        => 'video',
-                'is_video'    => true,
+                'default' => 'https://files.catbox.moe/g4dulh.mp4',
+                'type' => 'video',
+                'is_video' => true,
             ],
             'video_2_poster' => [
-                'label'       => 'Poster Thumbnail Video 2',
-                'section'     => 'Video Experience',
+                'label' => 'Poster Thumbnail Video 2',
+                'section' => 'Video Experience',
                 'description' => 'Thumbnail cover sebelum video 2 diputar.',
-                'default'     => 'https://www.image2url.com/r2/default/images/1779509062481-155fed39-1894-4f23-9b0b-e19a41ba7d12.png',
-                'type'        => 'image',
-                'is_video'    => true,
+                'default' => 'https://www.image2url.com/r2/default/images/1779509062481-155fed39-1894-4f23-9b0b-e19a41ba7d12.png',
+                'type' => 'image',
+                'is_video' => true,
             ],
         ];
     }
@@ -115,11 +115,12 @@ class PosterService
     public static function all(): array
     {
         $path = self::getStoragePath();
-        if (!file_exists($path)) {
+        if (! file_exists($path)) {
             return [];
         }
 
         $data = json_decode(file_get_contents($path), true);
+
         return is_array($data) ? $data : [];
     }
 
@@ -130,8 +131,9 @@ class PosterService
     {
         $saved = self::all();
         if (isset($saved["hide_{$key}"])) {
-            return !$saved["hide_{$key}"];
+            return ! $saved["hide_{$key}"];
         }
+
         return true;
     }
 
@@ -148,7 +150,7 @@ class PosterService
         }
 
         $dir = dirname(self::getStoragePath());
-        if (!is_dir($dir)) {
+        if (! is_dir($dir)) {
             mkdir($dir, 0755, true);
         }
 
@@ -161,11 +163,12 @@ class PosterService
     public static function get(string $key): string
     {
         $saved = self::all();
-        if (!empty($saved[$key])) {
+        if (! empty($saved[$key])) {
             return $saved[$key];
         }
 
         $slots = self::slots();
+
         return $slots[$key]['default'] ?? '';
     }
 
@@ -182,7 +185,7 @@ class PosterService
         }
 
         $dir = dirname(self::getStoragePath());
-        if (!is_dir($dir)) {
+        if (! is_dir($dir)) {
             mkdir($dir, 0755, true);
         }
 

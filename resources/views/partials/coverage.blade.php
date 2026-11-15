@@ -1,4 +1,9 @@
 {{-- Coverage Checker --}}
+@php
+    $showCoverageBanner = \App\Services\PosterService::isVisible('coverage_banner');
+    $coverageBannerUrl = \App\Services\PosterService::get('coverage_banner');
+@endphp
+
 <section id="coverage-checker" class="relative py-16 bg-gradient-to-br from-blue-950 via-blue-900 to-cyan-700 overflow-hidden">
     <div class="absolute top-0 left-0 w-72 h-72 bg-cyan-400/20 blur-3xl rounded-full"></div>
     <div class="absolute bottom-0 right-0 w-72 h-72 bg-blue-500/20 blur-3xl rounded-full"></div>
@@ -9,7 +14,7 @@
             <p class="mt-3 text-blue-100 max-w-2xl mx-auto">Pastikan lokasi rumah kamu sudah terjangkau layanan internet XLHOME.</p>
         </div>
 
-        <div class="grid lg:grid-cols-2 gap-8 items-start">
+        <div class="grid {{ $showCoverageBanner && $coverageBannerUrl ? 'lg:grid-cols-2' : 'max-w-xl mx-auto grid-cols-1' }} gap-8 items-start">
             <div class="bg-white/10 backdrop-blur-xl border border-white/10 rounded-3xl p-6 shadow-2xl">
                 <div class="space-y-5">
                     <button id="btnGetLocation" class="w-full bg-cyan-400 hover:bg-cyan-300 text-slate-900 font-bold py-4 rounded-2xl transition flex items-center justify-center gap-3">
@@ -49,10 +54,12 @@
                 </div>
             </div>
 
+            @if($showCoverageBanner && $coverageBannerUrl)
             <div class="xl-cs-right">
                 <div class="xl-glow"></div>
-                <img src="https://www.image2url.com/r2/default/images/1786067794115-ed971ec7-9db8-4211-8959-bba7013ab18a.png" alt="Customer Service" class="xl-cs-image">
+                <img src="{{ $coverageBannerUrl }}" alt="Banner Coverage XLHOME" class="xl-cs-image">
             </div>
+            @endif
         </div>
     </div>
 </section>
@@ -71,13 +78,3 @@
         </a>
     </div>
 </div>
-
-@if(\App\Services\PosterService::isVisible('coverage_banner') && \App\Services\PosterService::get('coverage_banner'))
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 my-10 sm:my-14">
-        <div class="w-full overflow-hidden rounded-2xl sm:rounded-3xl shadow-lg border border-slate-100 bg-white hover:shadow-xl transition-shadow duration-300">
-            <img src="{{ \App\Services\PosterService::get('coverage_banner') }}"
-                 alt="Banner Bawah Coverage XLHOME"
-                 class="w-full max-h-[380px] sm:max-h-[440px] object-cover sm:object-contain mx-auto block">
-        </div>
-    </div>
-@endif
