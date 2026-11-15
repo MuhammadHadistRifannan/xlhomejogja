@@ -3,7 +3,7 @@
     <div class="container">
 
         <div class="section-title">
-            <span class="mini-title">FWA XLHome</span>
+            <span class="mini-title">FWA XLHOME</span>
             <h2>Paket Wireless</h2>
             <p>Paket Internet Jaringan 5G FWA ( Fixed Wireless Acces) jaringan tanpa kabel</p>
         </div>
@@ -19,7 +19,7 @@
             <div class="fwa-monthly-badge">⚡ PAKET FWA BULANAN</div>
             <div class="fwa-monthly-content">
                 <div class="fwa-monthly-info">
-                    <span class="fwa-small-title">XLHome</span>
+                    <span class="fwa-small-title">XLHOME</span>
                     <h3>FWA 100 Mbps</h3>
                     <p class="fwa-desc">Internet tanpa kabel dengan koneksi cepat, stabil, dan praktis untuk kebutuhan rumah.</p>
                     <div class="fwa-price">
@@ -79,7 +79,7 @@
                         ✔ Cocok rumah kecil <br>
                         ✔ Internet stabil
                     </div>
-                    <a href="https://wa.me/6283176405868?text=Halo Admin XLHome, saya ingin pasang FWA 50 Mbps" class="compact-btn">Pasang Sekarang</a>
+                    <a href="https://wa.me/6283176405868?text=Halo Admin XLHOME, saya ingin pasang FWA 50 Mbps" class="compact-btn">Pasang Sekarang</a>
                 </div>
                 <div class="speed-circle">
                     <span class="speed-number">50</span>
@@ -101,7 +101,7 @@
                         ✔ Streaming & gaming <br>
                         ✔ Banyak perangkat
                     </div>
-                    <a href="https://wa.me/6283176405868?text=Halo Admin XLHome, saya ingin pasang FWA 100 Mbps" class="compact-btn">Pasang Sekarang</a>
+                    <a href="https://wa.me/6283176405868?text=Halo Admin XLHOME, saya ingin pasang FWA 100 Mbps" class="compact-btn">Pasang Sekarang</a>
                 </div>
                 <div class="speed-circle">
                     <span class="speed-number">100</span>

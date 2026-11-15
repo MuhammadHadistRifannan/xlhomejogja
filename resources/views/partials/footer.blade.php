@@ -9,7 +9,7 @@
                 <div class="flex items-center gap-4 mb-5">
                     <div class="w-14 h-14 rounded-2xl bg-white/10 backdrop-blur-xl border border-white/10 flex items-center justify-center">📡</div>
                     <div>
-                        <h3 class="text-2xl font-extrabold text-white">XLHome</h3>
+                        <h3 class="text-2xl font-extrabold text-white">XLHOME</h3>
                         <p class="text-cyan-300 text-sm">Internet Rumah Modern</p>
                     </div>
                 </div>
@@ -36,7 +36,7 @@
 
         <div class="mt-14 pt-6 border-t border-white/10 text-center">
             <p class="text-slate-400 text-sm">
-                &copy; {{ date('Y') }} XLHome Promo — All Rights Reserved &bull; 
+                &copy; {{ date('Y') }} XLHOME Promo — All Rights Reserved &bull; 
                 <a href="{{ route('admin.login') }}" class="hover:text-cyan-400 transition ml-1 opacity-70 hover:opacity-100">Panel CMS</a>
             </p>
         </div>

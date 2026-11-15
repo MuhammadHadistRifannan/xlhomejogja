@@ -1,10 +1,10 @@
-{{-- Paket XLHome --}}
+{{-- Paket XLHOME --}}
 <section id="paket-xl">
     <div class="container">
 
         {{-- Title --}}
         <div class="section-title">
-            <span class="mini-title">PAKET INTERNET XLHome</span>
+            <span class="mini-title">PAKET INTERNET XLHOME</span>
             <h2>Pilihan Paket WiFi Rumah</h2>
             <p>Pilih paket internet terbaik sesuai kebutuhan keluarga kamu.</p>
         </div>
@@ -25,7 +25,7 @@
                                 ✔ Biaya Instalasi Rp.111.000 <br>
                                 ✔ Streaming stabil
                             </div>
-                            <a href="https://wa.me/6283176405868?text=Halo Admin XLHome, saya ingin pasang paket XLHome Starter 20 Mbps" class="compact-btn">Pasang Sekarang</a>
+                            <a href="https://wa.me/6283176405868?text=Halo Admin XLHOME, saya ingin pasang paket XLHOME Starter 20 Mbps" class="compact-btn">Pasang Sekarang</a>
                         </div>
                         <div class="speed-circle">
                             <span class="speed-number">20</span>
@@ -46,7 +46,7 @@
                                 ✔ Gaming lancar <br>
                                 ✔ Hingga 10 perangkat
                             </div>
-                            <a href="https://wa.me/6283176405868?text=Halo Admin XLHome, saya ingin pasang paket 250 Mbps" class="compact-btn">Pasang Sekarang</a>
+                            <a href="https://wa.me/6283176405868?text=Halo Admin XLHOME, saya ingin pasang paket 250 Mbps" class="compact-btn">Pasang Sekarang</a>
                         </div>
                         <div class="speed-circle">
                             <span class="speed-number">250</span>
@@ -67,7 +67,7 @@
                                 ✔ Streaming ultra HD <br>
                                 ✔ Hingga 15 perangkat
                             </div>
-                            <a href="https://wa.me/6283176405868?text=Halo Admin XLHome, saya ingin pasang paket 300 Mbps" class="compact-btn">Pasang Sekarang</a>
+                            <a href="https://wa.me/6283176405868?text=Halo Admin XLHOME, saya ingin pasang paket 300 Mbps" class="compact-btn">Pasang Sekarang</a>
                         </div>
                         <div class="speed-circle">
                             <span class="speed-number">300</span>
@@ -88,7 +88,7 @@
                                 ✔ Content creator <br>
                                 ✔ Hingga 20 perangkat
                             </div>
-                            <a href="https://wa.me/6283176405868?text=Halo Admin XLHome, saya ingin pasang paket 400 Mbps" class="compact-btn">Pasang Sekarang</a>
+                            <a href="https://wa.me/6283176405868?text=Halo Admin XLHOME, saya ingin pasang paket 400 Mbps" class="compact-btn">Pasang Sekarang</a>
                         </div>
                         <div class="speed-circle">
                             <span class="speed-number">400</span>
@@ -109,7 +109,7 @@
                                 ✔ Latency rendah <br>
                                 ✔ Unlimited device
                             </div>
-                            <a href="https://wa.me/6283176405868?text=Halo Admin XLHome, saya ingin pasang paket 600 Mbps" class="compact-btn">Pasang Sekarang</a>
+                            <a href="https://wa.me/6283176405868?text=Halo Admin XLHOME, saya ingin pasang paket 600 Mbps" class="compact-btn">Pasang Sekarang</a>
                         </div>
                         <div class="speed-circle">
                             <span class="speed-number">600</span>
@@ -130,7 +130,7 @@
                                 ✔ Internet super cepat <br>
                                 ✔ Support prioritas
                             </div>
-                            <a href="https://wa.me/6283176405868?text=Halo Admin XLHome, saya ingin pasang paket 1 Gbps" class="compact-btn">Pasang Sekarang</a>
+                            <a href="https://wa.me/6283176405868?text=Halo Admin XLHOME, saya ingin pasang paket 1 Gbps" class="compact-btn">Pasang Sekarang</a>
                         </div>
                         <div class="speed-circle">
                             <span class="speed-number">1G</span>
@@ -152,7 +152,7 @@
                     <div class="xl-billing-icon">📅</div>
                     <div>
                         <span class="xl-billing-mini">INFO PENAGIHAN</span>
-                        <h4 class="xl-billing-title">Tanggal Tagihan XLHome</h4>
+                        <h4 class="xl-billing-title">Tanggal Tagihan XLHOME</h4>
                         <p class="xl-billing-text">
                             Penagihan dilakukan setiap tanggal <strong>1, 16, 18 & 23</strong> setiap bulan.
                         </p>

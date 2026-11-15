@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex, nofollow, noarchive">
-    <title>Dashboard CMS — XLHome</title>
+    <title>Dashboard CMS — XLHOME</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
@@ -183,7 +183,7 @@
                             <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-800 border border-white/10 shadow-sm text-xs text-slate-200">
                                 <img src="{{ $favUrl }}" id="preview_{{ $favKey }}"
                                      alt="Favicon Preview" class="w-5 h-5 object-contain">
-                                <span class="font-semibold text-[11px] truncate max-w-[140px]">XLHome — Solusi...</span>
+                                <span class="font-semibold text-[11px] truncate max-w-[140px]">XLHOME — Solusi...</span>
                                 <span class="text-slate-500 text-[10px] ml-1">&times;</span>
                             </div>
                         </div>
