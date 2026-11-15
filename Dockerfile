@@ -14,10 +14,7 @@ WORKDIR /var/www
 RUN apk add --no-cache \
     curl \
     libpng-dev \
-    libjpeg-turbo-dev \
-    libwebp-dev \
     libwebp-tools \
-    freetype-dev \
     libxml2-dev \
     zip \
     unzip \
@@ -27,8 +24,7 @@ RUN apk add --no-cache \
     sqlite-dev
 
 # Install PHP extensions
-RUN docker-php-ext-configure gd --with-freetype --with-jpeg --with-webp \
-    && docker-php-ext-install pdo pdo_mysql pdo_sqlite mbstring exif pcntl bcmath gd zip opcache
+RUN docker-php-ext-install pdo pdo_mysql pdo_sqlite mbstring exif pcntl bcmath gd zip opcache
 
 # Install Composer
 COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
@@ -42,6 +38,9 @@ COPY --from=frontend /app/public/build /var/www/public/build
 # Copy entrypoint script to /usr/local/bin so volume mount cannot override its executable permissions
 COPY docker/entrypoint.sh /usr/local/bin/docker-entrypoint.sh
 RUN chmod +x /usr/local/bin/docker-entrypoint.sh
+
+# Copy PHP custom ini for upload limits
+COPY docker/php/uploads.ini /usr/local/etc/php/conf.d/uploads.ini
 
 # Run composer install for production
 RUN composer install --no-dev --optimize-autoloader --no-interaction --ignore-platform-reqs

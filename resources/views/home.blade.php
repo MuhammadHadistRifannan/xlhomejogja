@@ -50,7 +50,7 @@ new Swiper(".paketSwiper", {
 
 // === WhatsApp Helper ===
 function openWA(message) {
-    const base = "https://wa.me/6285179802139?text=" + encodeURIComponent(message);
+    const base = "https://wa.me/6283176405868?text=" + encodeURIComponent(message);
     window.open(base, "_blank");
 }
 document.querySelectorAll("[data-wa]").forEach(btn => {
