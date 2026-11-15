@@ -43,13 +43,14 @@
         {{-- Mobile Hamburger Button (Sleek, far right pojok kanan, touch-optimized) --}}
         <button id="btnMenu"
                 class="md:hidden p-2.5 -mr-1.5 rounded-xl text-slate-700 hover:text-brand-900 hover:bg-slate-100 active:bg-slate-200 transition focus:outline-none focus:ring-2 focus:ring-brand-500 flex items-center justify-center w-11 h-11"
+                style="display: flex; align-items: center; justify-content: center; width: 44px; height: 44px;"
                 aria-label="Buka navigasi menu"
                 aria-controls="mobileNav"
                 aria-expanded="false">
-            <div class="w-6 h-4 relative flex flex-col justify-between pointer-events-none">
-                <span id="navLine1" class="w-6 h-0.5 bg-slate-800 rounded-full transition-all duration-300 origin-center"></span>
-                <span id="navLine2" class="w-6 h-0.5 bg-slate-800 rounded-full transition-all duration-300 origin-center"></span>
-                <span id="navLine3" class="w-6 h-0.5 bg-slate-800 rounded-full transition-all duration-300 origin-center"></span>
+            <div class="w-6 h-4 relative flex flex-col justify-between pointer-events-none" style="width: 24px; height: 16px; display: flex; flex-direction: column; justify-content: space-between;">
+                <span id="navLine1" class="block w-6 h-0.5 bg-slate-800 rounded-full transition-all duration-300 origin-center" style="display: block; width: 24px; height: 2.5px; background-color: #1e293b; border-radius: 9999px;"></span>
+                <span id="navLine2" class="block w-6 h-0.5 bg-slate-800 rounded-full transition-all duration-300 origin-center" style="display: block; width: 24px; height: 2.5px; background-color: #1e293b; border-radius: 9999px;"></span>
+                <span id="navLine3" class="block w-6 h-0.5 bg-slate-800 rounded-full transition-all duration-300 origin-center" style="display: block; width: 24px; height: 2.5px; background-color: #1e293b; border-radius: 9999px;"></span>
             </div>
         </button>
     </div>

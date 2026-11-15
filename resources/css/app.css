@@ -553,3 +553,24 @@ header.fixed,
     background-color: #f1f5f9 !important;
 }
 
+/* ===========================
+   HAMBURGER BUTTON LINES
+   =========================== */
+#navLine1,
+#navLine2,
+#navLine3 {
+    display: block !important;
+    width: 24px !important;
+    height: 2.5px !important;
+    background-color: #1e293b !important;
+    border-radius: 9999px !important;
+    transform-origin: center center !important;
+}
+.h-0\.5 {
+    height: 2.5px !important;
+}
+.origin-center {
+    transform-origin: center center !important;
+}
+
+
