@@ -2,6 +2,7 @@
 @php
     $showCoverageBanner = \App\Services\PosterService::isVisible('coverage_banner');
     $coverageBannerUrl = \App\Services\PosterService::get('coverage_banner');
+    $coverageBtnClasses = \App\Services\PosterService::coverageButtonClasses();
 @endphp
 
 <section id="coverage-checker" class="scroll-mt-20 relative py-16 bg-gradient-to-br from-blue-950 via-blue-900 to-cyan-700 overflow-hidden">
@@ -48,7 +49,7 @@
                         <iframe id="mapFrame" class="w-full h-64" loading="lazy" allowfullscreen></iframe>
                     </div>
 
-                    <button id="btnCoverage" class="w-full bg-gradient-to-r from-cyan-400 to-blue-500 hover:scale-[1.02] transition-all duration-300 text-white font-extrabold py-4 rounded-2xl shadow-2xl">
+                    <button id="btnCoverage" class="w-full bg-gradient-to-r from-cyan-400 to-blue-500 hover:scale-[1.02] transition-all duration-300 text-white font-extrabold shadow-2xl {{ $coverageBtnClasses['form_btn'] }}">
                         Cek Coverage Sekarang
                     </button>
                 </div>
@@ -65,7 +66,7 @@
 </section>
 
 <button onclick="document.getElementById('coverage-checker').scrollIntoView({behavior:'smooth'})"
-        class="fixed bottom-24 right-5 z-[9999] bg-cyan-400 hover:bg-cyan-300 text-slate-900 font-bold px-5 py-4 rounded-full shadow-2xl animate-bounce">
+        class="fixed bottom-24 right-5 z-[9999] bg-cyan-400 hover:bg-cyan-300 text-slate-900 font-bold rounded-full shadow-2xl animate-bounce {{ $coverageBtnClasses['floating_btn'] }}">
     📡 Cek Coverage
 </button>
 

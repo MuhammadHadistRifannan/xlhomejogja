@@ -22,10 +22,26 @@ class ImageOptimizerService
         $outputPath = rtrim($destinationDir, '/').'/'.$filename;
         $sourcePath = $file->getRealPath();
 
-        // 1. Jika untuk logo atau favicon, hilangkan background putih secara otomatis
-        $isBranding = in_array($prefix, ['site_logo', 'site_favicon']);
+        // 1. Jika untuk logo website, pastikan background tetap putih solid (tidak transparan)
+        if ($prefix === 'site_logo' && function_exists('imagewebp')) {
+            $content = file_get_contents($sourcePath);
+            if ($content !== false) {
+                $image = @imagecreatefromstring($content);
+                if ($image !== false) {
+                    $whiteImage = self::ensureWhiteBackground($image);
+                    $success = imagewebp($whiteImage, $outputPath, 95);
+                    imagedestroy($image);
+                    imagedestroy($whiteImage);
 
-        if ($isBranding && function_exists('imagewebp')) {
+                    if ($success && file_exists($outputPath) && filesize($outputPath) > 0) {
+                        return $filename;
+                    }
+                }
+            }
+        }
+
+        // 2. Jika untuk favicon, hilangkan background putih secara otomatis
+        if ($prefix === 'site_favicon' && function_exists('imagewebp')) {
             $content = file_get_contents($sourcePath);
             if ($content !== false) {
                 $image = @imagecreatefromstring($content);
@@ -132,5 +148,26 @@ class ImageOptimizerService
                 }
             }
         }
+    }
+
+    /**
+     * Pastikan gambar memiliki background putih solid (tidak transparan).
+     *
+     * @param  \GdImage|resource  $image
+     * @return \GdImage|resource
+     */
+    public static function ensureWhiteBackground($image)
+    {
+        $w = imagesx($image);
+        $h = imagesy($image);
+
+        $canvas = imagecreatetruecolor($w, $h);
+        $white = imagecolorallocate($canvas, 255, 255, 255);
+        imagefilledrectangle($canvas, 0, 0, $w, $h, $white);
+
+        imagealphablending($canvas, true);
+        imagecopy($canvas, $image, 0, 0, 0, 0, $w, $h);
+
+        return $canvas;
     }
 }

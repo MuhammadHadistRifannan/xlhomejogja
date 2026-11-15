@@ -136,4 +136,88 @@ class PosterUploadTest extends TestCase
         $response->assertSee('Navigasi Mobile');
         $response->assertSee('left: 0; right: 0; width: 100%;');
     }
+
+    public function test_admin_can_update_coverage_button_size_and_renders_on_frontend(): void
+    {
+        // 1. Update to large (lg)
+        $response = $this->withSession(['admin_authenticated' => true])
+            ->post(route('admin.posters.update'), [
+                'coverage_button_size' => 'lg',
+            ]);
+
+        $response->assertRedirect(route('admin.dashboard'));
+        $this->assertEquals('lg', PosterService::getCoverageButtonSize());
+
+        // Check front-end rendering for lg classes
+        $viewResponse = $this->get('/');
+        $viewResponse->assertStatus(200);
+        $viewResponse->assertSee(PosterService::coverageButtonClasses('lg')['form_btn'], false);
+        $viewResponse->assertSee(PosterService::coverageButtonClasses('lg')['floating_btn'], false);
+
+        // 2. Update to small (sm)
+        $this->withSession(['admin_authenticated' => true])
+            ->post(route('admin.posters.update'), [
+                'coverage_button_size' => 'sm',
+            ]);
+
+        $this->assertEquals('sm', PosterService::getCoverageButtonSize());
+
+        // Check front-end rendering for sm classes
+        $viewResponse = $this->get('/');
+        $viewResponse->assertStatus(200);
+        $viewResponse->assertSee(PosterService::coverageButtonClasses('sm')['form_btn'], false);
+        $viewResponse->assertSee(PosterService::coverageButtonClasses('sm')['floating_btn'], false);
+
+        // Reset to default
+        PosterService::set('coverage_button_size', null);
+    }
+
+    public function test_uploaded_logo_ensures_solid_white_background(): void
+    {
+        $originalLogo = PosterService::all()['site_logo'] ?? null;
+        PosterService::set('site_logo', null);
+
+        // Upload transparent test png
+        $tmpPath = tempnam(sys_get_temp_dir(), 'test_logo').'.png';
+        $im = imagecreatetruecolor(200, 80);
+        imagealphablending($im, false);
+        imagesavealpha($im, true);
+        $trans = imagecolorallocatealpha($im, 0, 0, 0, 127);
+        imagefilledrectangle($im, 0, 0, 200, 80, $trans);
+        imagepng($im, $tmpPath);
+        imagedestroy($im);
+
+        $file = new UploadedFile($tmpPath, 'logo.png', 'image/png', null, true);
+
+        $response = $this->withSession(['admin_authenticated' => true])
+            ->post(route('admin.posters.update'), [
+                'file_site_logo' => $file,
+            ]);
+
+        $response->assertRedirect(route('admin.dashboard'));
+        $logoUrl = PosterService::get('site_logo');
+        $this->assertNotEmpty($logoUrl);
+        $this->assertStringStartsWith('/uploads/posters/site_logo_', $logoUrl);
+
+        $fullPath = public_path(ltrim($logoUrl, '/'));
+        $this->assertFileExists($fullPath);
+
+        // Verify with GD that corners are pure white (255, 255, 255)
+        $outIm = @imagecreatefromwebp($fullPath);
+        if ($outIm !== false) {
+            $rgba = imagecolorat($outIm, 0, 0);
+            $r = ($rgba >> 16) & 0xFF;
+            $g = ($rgba >> 8) & 0xFF;
+            $b = $rgba & 0xFF;
+            $this->assertEquals(255, $r);
+            $this->assertEquals(255, $g);
+            $this->assertEquals(255, $b);
+            imagedestroy($outIm);
+        }
+
+        // Cleanup
+        @unlink($tmpPath);
+        @unlink($fullPath);
+        PosterService::set('site_logo', $originalLogo ?: '/uploads/posters/site_logo_white.webp');
+    }
 }

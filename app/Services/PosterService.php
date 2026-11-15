@@ -13,7 +13,7 @@ class PosterService
             'site_logo' => [
                 'label' => 'Logo Website',
                 'section' => 'Navbar / Header',
-                'description' => 'Logo yang tampil di navbar atas. Rekomendasi: PNG transparan, rasio horizontal (misal 200×60px).',
+                'description' => 'Logo yang tampil di navbar atas dengan latar belakang putih. Rekomendasi: format WebP/PNG background putih, rasio horizontal (misal 300×100px).',
                 'default' => '',   // kosong = pakai teks "Xl | Home" bawaan
                 'is_logo' => true,
             ],
@@ -190,5 +190,55 @@ class PosterService
         }
 
         file_put_contents(self::getStoragePath(), json_encode($saved, JSON_PRETTY_PRINT));
+    }
+
+    /**
+     * Dapatkan pengaturan ukuran tombol Cek Coverage (sm, md, lg, xl).
+     */
+    public static function getCoverageButtonSize(): string
+    {
+        $saved = self::all();
+        $size = $saved['coverage_button_size'] ?? 'md';
+
+        return in_array($size, ['sm', 'md', 'lg', 'xl']) ? $size : 'md';
+    }
+
+    /**
+     * Dapatkan class styling Tailwind berdasarkan ukuran tombol Cek Coverage.
+     */
+    public static function coverageButtonClasses(?string $size = null): array
+    {
+        $size = $size ?? self::getCoverageButtonSize();
+
+        return match ($size) {
+            'sm' => [
+                'size' => 'sm',
+                'label' => 'Kecil (Compact)',
+                'form_btn' => 'py-2.5 px-4 text-sm rounded-xl',
+                'floating_btn' => 'px-3.5 py-2.5 text-xs',
+                'hero_btn' => 'px-4 py-2 text-sm rounded-lg',
+            ],
+            'lg' => [
+                'size' => 'lg',
+                'label' => 'Besar (Large)',
+                'form_btn' => 'py-5 px-8 text-lg sm:text-xl rounded-2xl',
+                'floating_btn' => 'px-6 py-4 text-base sm:text-lg',
+                'hero_btn' => 'px-8 py-4 text-lg rounded-2xl',
+            ],
+            'xl' => [
+                'size' => 'xl',
+                'label' => 'Ekstra Besar (Jumbo)',
+                'form_btn' => 'py-6 px-10 text-xl sm:text-2xl font-black rounded-3xl',
+                'floating_btn' => 'px-7 py-5 text-lg font-black',
+                'hero_btn' => 'px-10 py-5 text-xl font-black rounded-3xl',
+            ],
+            default => [ // 'md'
+                'size' => 'md',
+                'label' => 'Sedang (Standar)',
+                'form_btn' => 'py-4 px-6 text-base rounded-2xl',
+                'floating_btn' => 'px-5 py-4 text-sm sm:text-base',
+                'hero_btn' => 'px-6 py-3 text-base rounded-xl',
+            ],
+        };
     }
 }

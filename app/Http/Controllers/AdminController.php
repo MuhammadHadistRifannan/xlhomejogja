@@ -95,8 +95,9 @@ class AdminController extends Controller
         $saved = PosterService::all();
         $testimonials = TestimonialService::all();
         $socials = SocialService::all();
+        $coverageButtonSize = PosterService::getCoverageButtonSize();
 
-        return view('admin.dashboard', compact('slots', 'saved', 'testimonials', 'socials'));
+        return view('admin.dashboard', compact('slots', 'saved', 'testimonials', 'socials', 'coverageButtonSize'));
     }
 
     /**
@@ -237,6 +238,14 @@ class AdminController extends Controller
             }
         }
 
-        return redirect()->route('admin.dashboard')->with('success', 'Semua banner, video, komentar, dan link sosial media berhasil diperbarui!');
+        // Proses update ukuran tombol Cek Coverage jika dikirim
+        if ($request->has('coverage_button_size')) {
+            $btnSize = $request->input('coverage_button_size');
+            if (in_array($btnSize, ['sm', 'md', 'lg', 'xl'], true)) {
+                PosterService::set('coverage_button_size', $btnSize);
+            }
+        }
+
+        return redirect()->route('admin.dashboard')->with('success', 'Semua banner, video, komentar, link sosial media, dan ukuran tombol coverage berhasil diperbarui!');
     }
 }

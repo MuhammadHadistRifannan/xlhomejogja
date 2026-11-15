@@ -139,7 +139,7 @@
 
                         <div class="space-y-3">
                             <div>
-                                <label class="block text-xs font-semibold text-slate-300 mb-1">Upload File Logo (PNG/WebP Transparan)</label>
+                                <label class="block text-xs font-semibold text-slate-300 mb-1">Upload File Logo (Format WebP/PNG Background Putih)</label>
                                 <input type="file" name="file_{{ $logoKey }}" accept="image/*"
                                        onchange="previewFile(event, 'preview_{{ $logoKey }}')"
                                        class="w-full text-xs text-slate-400 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-cyan-500/20 file:text-cyan-300 hover:file:bg-cyan-500/30 file:cursor-pointer cursor-pointer">
@@ -219,6 +219,63 @@
                             </label>
                         </div>
                     @endif
+                </div>
+            </div>
+
+            {{-- Pengaturan Tombol Cek Coverage --}}
+            <div class="mb-8">
+                <div class="bg-slate-950/60 border border-cyan-500/30 rounded-2xl p-5 hover:border-cyan-400/50 transition duration-200">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
+                        <div>
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="text-[10px] uppercase tracking-wider font-extrabold px-2.5 py-0.5 rounded-full bg-cyan-400/10 text-cyan-300 border border-cyan-400/20">Interaktif CTA</span>
+                                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">Coverage Section</span>
+                            </div>
+                            <h3 class="font-extrabold text-base text-white flex items-center gap-2">
+                                <span>🔘</span>
+                                <span>Ukuran Tombol Cek Coverage</span>
+                            </h3>
+                            <p class="text-slate-400 text-xs mt-1">Sesuaikan ukuran tombol Cek Coverage (form coverage, tombol melayang/floating, dan tombol hero) agar pas dengan preferensi tampilan.</p>
+                        </div>
+                    </div>
+
+                    @php
+                        $currentBtnSize = $coverageButtonSize ?? \App\Services\PosterService::getCoverageButtonSize();
+                    @endphp
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                        <div class="lg:col-span-7">
+                            <label class="block text-xs font-bold text-slate-300 mb-3">Pilih Ukuran Tombol:</label>
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                                @foreach([
+                                    'sm' => ['label' => 'Kecil', 'desc' => 'Compact (sm)', 'classes' => 'py-2 px-4 text-xs rounded-xl'],
+                                    'md' => ['label' => 'Sedang', 'desc' => 'Standar (md)', 'classes' => 'py-3.5 px-6 text-sm rounded-2xl'],
+                                    'lg' => ['label' => 'Besar', 'desc' => 'Prominen (lg)', 'classes' => 'py-4.5 px-8 text-base rounded-2xl'],
+                                    'xl' => ['label' => 'Jumbo', 'desc' => 'Ekstra (xl)', 'classes' => 'py-6 px-10 text-lg font-black rounded-3xl'],
+                                ] as $sKey => $sVal)
+                                    <label id="coverage_label_{{ $sKey }}"
+                                           class="coverage-size-label relative flex flex-col p-3 rounded-xl border cursor-pointer transition select-none {{ $currentBtnSize === $sKey ? 'bg-cyan-500/15 border-cyan-400 text-white ring-1 ring-cyan-400' : 'bg-slate-900/80 border-white/10 text-slate-300 hover:border-white/20' }}"
+                                           onclick="selectCoverageSize('{{ $sKey }}')">
+                                        <div class="flex items-center justify-between mb-1">
+                                            <span class="font-extrabold text-xs">{{ $sVal['label'] }}</span>
+                                            <input type="radio" name="coverage_button_size" value="{{ $sKey }}" {{ $currentBtnSize === $sKey ? 'checked' : '' }} class="text-cyan-500 focus:ring-cyan-400">
+                                        </div>
+                                        <span class="text-[10px] text-slate-400">{{ $sVal['desc'] }}</span>
+                                    </label>
+                                @endforeach
+                            </div>
+                        </div>
+
+                        {{-- Live Preview --}}
+                        <div class="lg:col-span-5 bg-slate-900/90 border border-white/10 rounded-2xl p-4 flex flex-col items-center justify-center min-h-[120px]">
+                            <span class="text-[10px] uppercase font-bold tracking-wider text-slate-400 mb-3">Live Preview Tombol</span>
+                            <div id="coverageBtnPreviewContainer" class="w-full flex items-center justify-center">
+                                <button type="button" id="coverageBtnPreview" class="bg-gradient-to-r from-cyan-400 to-blue-500 text-white font-extrabold shadow-xl pointer-events-none transition-all duration-200">
+                                    Cek Coverage Sekarang
+                                </button>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
 
@@ -890,6 +947,49 @@
             if (text) text.textContent = 'Sembunyi';
         }
     }
+
+    const coverageSizeClasses = {
+        sm: 'py-2 px-4 text-xs rounded-xl',
+        md: 'py-3.5 px-6 text-sm rounded-2xl',
+        lg: 'py-4.5 px-8 text-base rounded-2xl',
+        xl: 'py-6 px-10 text-lg font-black rounded-3xl'
+    };
+
+    function selectCoverageSize(size) {
+        const preview = document.getElementById('coverageBtnPreview');
+        if (!preview) return;
+
+        // Reset radio buttons state visually
+        document.querySelectorAll('.coverage-size-label').forEach(el => {
+            el.className = 'coverage-size-label relative flex flex-col p-3 rounded-xl border cursor-pointer transition select-none bg-slate-900/80 border-white/10 text-slate-300 hover:border-white/20';
+        });
+
+        const activeLabel = document.getElementById('coverage_label_' + size);
+        if (activeLabel) {
+            activeLabel.className = 'coverage-size-label relative flex flex-col p-3 rounded-xl border cursor-pointer transition select-none bg-cyan-500/15 border-cyan-400 text-white ring-1 ring-cyan-400';
+            const radio = activeLabel.querySelector('input[type="radio"]');
+            if (radio) radio.checked = true;
+        }
+
+        // Remove old classes from preview button
+        Object.values(coverageSizeClasses).forEach(cls => {
+            cls.split(' ').forEach(c => preview.classList.remove(c));
+        });
+
+        // Add new classes
+        if (coverageSizeClasses[size]) {
+            coverageSizeClasses[size].split(' ').forEach(c => preview.classList.add(c));
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        const checked = document.querySelector('input[name="coverage_button_size"]:checked');
+        if (checked) {
+            selectCoverageSize(checked.value);
+        } else {
+            selectCoverageSize('md');
+        }
+    });
     </script>
 
 </body>

@@ -1,4 +1,7 @@
 {{-- Hero Section --}}
+@php
+    $heroCoverageBtnClasses = \App\Services\PosterService::coverageButtonClasses();
+@endphp
 <section id="hero" class="bg-brand-900">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20">
         <h1 class="text-white text-3xl sm:text-4xl font-extrabold leading-tight max-w-3xl">
@@ -8,7 +11,7 @@
 
         <div class="mt-8 flex items-center gap-4 flex-wrap">
             <a href="#coverage-checker"
-               class="inline-flex items-center gap-2 bg-white text-brand-900 font-semibold px-6 py-3 rounded-xl shadow hover:shadow-lg transition">
+               class="inline-flex items-center gap-2 bg-white text-brand-900 font-semibold shadow hover:shadow-lg transition {{ $heroCoverageBtnClasses['hero_btn'] }}">
                 Cek Area
             </a>
             <a href="#promo" class="text-white underline underline-offset-4">Lihat Promo Pelanggan →</a>
