@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Services\ImageOptimizerService;
 use App\Services\PosterService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
@@ -73,6 +74,17 @@ class AdminController extends Controller
     public function update(Request $request)
     {
         $slots = PosterService::slots();
+
+        // Validasi ukuran maks 2MB (2048 KB) dan tipe file gambar
+        $validationRules = [];
+        $validationMessages = [];
+        foreach ($slots as $key => $slotInfo) {
+            $validationRules["file_{$key}"] = 'nullable|image|max:2048';
+            $validationMessages["file_{$key}.image"] = "File untuk {$slotInfo['label']} harus berupa gambar.";
+            $validationMessages["file_{$key}.max"] = "Ukuran gambar {$slotInfo['label']} tidak boleh lebih dari 2MB.";
+        }
+        $request->validate($validationRules, $validationMessages);
+
         $uploadDir = public_path('uploads/posters');
 
         if (!is_dir($uploadDir)) {
@@ -106,9 +118,8 @@ class AdminController extends Controller
                         }
                     }
 
-                    $ext = $file->getClientOriginalExtension() ?: 'png';
-                    $filename = "{$key}_" . time() . '_' . Str::random(6) . ".{$ext}";
-                    $file->move($uploadDir, $filename);
+                    // Kompresi otomatis dan konversi ke WebP
+                    $filename = ImageOptimizerService::optimizeToWebp($file, $uploadDir, $key);
 
                     PosterService::set($key, "/uploads/posters/{$filename}");
                     continue;

@@ -1,0 +1,55 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Services\PosterService;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\File;
+use Tests\TestCase;
+
+class PosterUploadTest extends TestCase
+{
+    protected function setUp(): void
+    {
+        parent::setUp();
+        // Bersihkan direktori upload test jika ada
+        $uploadDir = public_path('uploads/posters');
+        if (!is_dir($uploadDir)) {
+            mkdir($uploadDir, 0755, true);
+        }
+    }
+
+    public function test_authenticated_admin_can_upload_and_auto_compress_poster_to_webp(): void
+    {
+        $file = UploadedFile::fake()->image('hero.png', 300, 300)->size(500); // 500KB
+
+        $response = $this->withSession(['admin_authenticated' => true])
+            ->post(route('admin.posters.update'), [
+                'file_hero_banner' => $file,
+            ]);
+
+        $response->assertRedirect(route('admin.dashboard'));
+        $response->assertSessionHas('success');
+
+        $savedUrl = PosterService::get('hero_banner');
+        $this->assertStringStartsWith('/uploads/posters/hero_banner_', $savedUrl);
+        $this->assertStringEndsWith('.webp', $savedUrl);
+        $this->assertFileExists(public_path(ltrim($savedUrl, '/')));
+
+        // Cleanup
+        @unlink(public_path(ltrim($savedUrl, '/')));
+    }
+
+    public function test_uploading_image_exceeding_2mb_is_rejected(): void
+    {
+        // 2500 KB > 2048 KB (2MB)
+        $file = UploadedFile::fake()->image('huge.png', 1000, 1000)->size(2500);
+
+        $response = $this->withSession(['admin_authenticated' => true])
+            ->post(route('admin.posters.update'), [
+                'file_hero_banner' => $file,
+            ]);
+
+        $response->assertSessionHasErrors(['file_hero_banner']);
+    }
+}
