@@ -190,6 +190,22 @@ document.querySelectorAll(".xl-contact-card").forEach((card) => {
     card.addEventListener("mouseenter", () => { card.style.transform = "translateY(-6px) scale(1.01)"; });
     card.addEventListener("mouseleave", () => { card.style.transform = "translateY(0) scale(1)"; });
 });
+
+// === Sticky Navbar Elevation on Scroll ===
+const mainHeader = document.getElementById("mainHeader");
+if (mainHeader) {
+    const handleScroll = () => {
+        if (window.scrollY > 15) {
+            mainHeader.classList.add("shadow-md");
+            mainHeader.classList.remove("shadow-xs");
+        } else {
+            mainHeader.classList.remove("shadow-md");
+            mainHeader.classList.add("shadow-xs");
+        }
+    };
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    handleScroll();
+}
 </script>
 <style>.show-feature{opacity:1 !important;transform:translateY(0) !important;}</style>
 @endpush
