@@ -447,6 +447,108 @@
 
             </div>
 
+            {{-- Testimonial Section --}}
+            <div class="mt-12 mb-8">
+                <div class="mb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <h2 class="text-xl font-black text-white flex items-center gap-2">
+                            <span class="text-emerald-400">💬</span>
+                            <span>Kelola Komentar &amp; Testimoni Pelanggan</span>
+                        </h2>
+                        <p class="text-slate-400 text-xs mt-1">Ubah nama, peran/pekerjaan, isi ulasan pelanggan, serta foto profil untuk section ulasan.</p>
+                    </div>
+                    <button type="button" onclick="addTestimonial()"
+                            class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/30 text-xs font-bold transition cursor-pointer self-start sm:self-auto">
+                        <span>➕</span>
+                        <span>Tambah Komentar Baru</span>
+                    </button>
+                </div>
+
+                <div id="testimonialsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    @foreach($testimonials as $idx => $t)
+                        @php
+                            $tHidden = !empty($t['is_hidden']);
+                        @endphp
+                        <div id="testi_card_{{ $idx }}" class="bg-slate-950/60 border border-emerald-500/30 rounded-2xl p-5 hover:border-emerald-400/50 transition duration-200 flex flex-col justify-between {{ $tHidden ? 'opacity-60 grayscale-[30%]' : '' }}">
+                            <input type="hidden" name="testimonials[{{ $idx }}][id]" value="{{ $t['id'] ?? ('testi_' . ($idx + 1)) }}">
+                            <input type="hidden" name="testimonials[{{ $idx }}][img]" id="testi_img_{{ $idx }}" value="{{ $t['img'] }}">
+                            <input type="hidden" name="testimonials[{{ $idx }}][is_hidden]" id="testi_hide_input_{{ $idx }}" value="{{ $tHidden ? '1' : '0' }}">
+
+                            <div>
+                                {{-- Card Header with Actions --}}
+                                <div class="flex items-center justify-between gap-2 mb-4">
+                                    <span class="text-[10px] uppercase tracking-wider font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-400/10 text-emerald-300 border border-emerald-400/20">
+                                        Komentar #<span class="testi-index-label">{{ $idx + 1 }}</span>
+                                    </span>
+
+                                    <div class="flex items-center gap-2">
+                                        {{-- Toggle Hide / Show Button --}}
+                                        <button type="button" onclick="toggleTestiVisibility({{ $idx }})"
+                                                id="testi_btn_vis_{{ $idx }}"
+                                                title="Klik untuk tampilkan / sembunyikan komentar ini di web"
+                                                class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold transition cursor-pointer {{ $tHidden ? 'bg-rose-500/20 text-rose-300 border border-rose-500/40 hover:bg-rose-500/30' : 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 hover:bg-emerald-500/30' }}">
+                                            <span id="testi_icon_vis_{{ $idx }}">{!! $tHidden ? '🚫' : '👁️' !!}</span>
+                                            <span id="testi_text_vis_{{ $idx }}">{{ $tHidden ? 'Disembunyikan' : 'Tampil' }}</span>
+                                        </button>
+
+                                        {{-- Delete Button --}}
+                                        <button type="button" onclick="removeTestimonial({{ $idx }})"
+                                                title="Hapus komentar ini"
+                                                class="px-2 py-1 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-300 border border-rose-500/20 text-xs font-bold transition cursor-pointer">
+                                            🗑️
+                                        </button>
+                                    </div>
+                                </div>
+
+                                {{-- Profile Preview & Name/Role Inputs --}}
+                                <div class="flex items-start gap-4 mb-4">
+                                    <div class="shrink-0 w-14 h-14 rounded-full overflow-hidden bg-slate-900 border-2 border-emerald-400 flex items-center justify-center">
+                                        <img src="{{ $t['img'] }}" id="preview_avatar_{{ $idx }}"
+                                             alt="{{ $t['name'] }}" class="w-full h-full object-cover">
+                                    </div>
+
+                                    <div class="flex-1 space-y-2">
+                                        <div>
+                                            <label class="block text-[11px] font-semibold text-slate-300 mb-0.5">Nama Pelanggan</label>
+                                            <input type="text" name="testimonials[{{ $idx }}][name]" value="{{ $t['name'] }}" required
+                                                   class="w-full text-xs rounded-lg bg-slate-900/80 border border-white/10 px-3 py-1.5 text-white outline-none focus:ring-1 focus:ring-emerald-400">
+                                        </div>
+                                        <div>
+                                            <label class="block text-[11px] font-semibold text-slate-300 mb-0.5">Profesi / Role</label>
+                                            <input type="text" name="testimonials[{{ $idx }}][role]" value="{{ $t['role'] }}"
+                                                   placeholder="Contoh: UI/UX Designer, Karyawan Swasta"
+                                                   class="w-full text-xs rounded-lg bg-slate-900/80 border border-white/10 px-3 py-1.5 text-white outline-none focus:ring-1 focus:ring-emerald-400">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                {{-- Review Text Input --}}
+                                <div class="mb-4">
+                                    <label class="block text-[11px] font-semibold text-slate-300 mb-0.5">Isi Komentar / Ulasan</label>
+                                    <textarea name="testimonials[{{ $idx }}][text]" rows="3" required
+                                              class="w-full text-xs rounded-lg bg-slate-900/80 border border-white/10 p-3 text-white placeholder-slate-500 outline-none focus:ring-1 focus:ring-emerald-400 leading-relaxed">{{ $t['text'] }}</textarea>
+                                </div>
+
+                                {{-- Avatar Photo Upload / URL --}}
+                                <div class="p-3 rounded-xl bg-slate-900/60 border border-white/5 space-y-2">
+                                    <span class="text-[11px] font-bold text-slate-300 block">Ganti Foto Profil</span>
+                                    <div>
+                                        <input type="file" name="file_testimonial_{{ $idx }}" accept="image/*"
+                                               onchange="previewFile(event, 'preview_avatar_{{ $idx }}')"
+                                               class="w-full text-xs text-slate-400 file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:text-[11px] file:font-bold file:bg-emerald-500/20 file:text-emerald-300 hover:file:bg-emerald-500/30 file:cursor-pointer cursor-pointer">
+                                    </div>
+                                    <div>
+                                        <input type="url" name="url_testimonial_{{ $idx }}"
+                                               placeholder="Atau URL foto: https://..."
+                                               class="w-full text-xs rounded-lg bg-slate-950/80 border border-white/10 px-3 py-1.5 text-white placeholder-slate-600 outline-none focus:ring-1 focus:ring-emerald-400">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    @endforeach
+                </div>
+            </div>
+
             {{-- Bottom Floating Bar --}}
             <div class="sticky bottom-4 mt-8 bg-slate-950/90 backdrop-blur-xl border border-white/10 rounded-2xl p-4 shadow-2xl flex items-center justify-between">
                 <span class="text-xs text-slate-400 hidden sm:inline">Perubahan disimpan langsung ke file data tanpa database.</span>
@@ -581,6 +683,119 @@
             }
         };
         reader.readAsDataURL(file);
+    }
+
+    function toggleTestiVisibility(idx) {
+        const input = document.getElementById('testi_hide_input_' + idx);
+        const btn = document.getElementById('testi_btn_vis_' + idx);
+        const icon = document.getElementById('testi_icon_vis_' + idx);
+        const text = document.getElementById('testi_text_vis_' + idx);
+        const card = document.getElementById('testi_card_' + idx);
+
+        if (!input) return;
+
+        const isHidden = input.value === '1';
+        if (isHidden) {
+            input.value = '0';
+            if (text) text.innerText = 'Tampil';
+            if (icon) icon.innerText = '👁️';
+            if (btn) {
+                btn.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold transition cursor-pointer bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 hover:bg-emerald-500/30';
+            }
+            if (card) card.classList.remove('opacity-60', 'grayscale-[30%]');
+        } else {
+            input.value = '1';
+            if (text) text.innerText = 'Disembunyikan';
+            if (icon) icon.innerText = '🚫';
+            if (btn) {
+                btn.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold transition cursor-pointer bg-rose-500/20 text-rose-300 border border-rose-500/40 hover:bg-rose-500/30';
+            }
+            if (card) card.classList.add('opacity-60', 'grayscale-[30%]');
+        }
+    }
+
+    function removeTestimonial(idx) {
+        const card = document.getElementById('testi_card_' + idx);
+        if (card && confirm('Yakin ingin menghapus komentar ini?')) {
+            card.remove();
+        }
+    }
+
+    let nextTestiIndex = {{ count($testimonials) }};
+    function addTestimonial() {
+        const idx = nextTestiIndex++;
+        const container = document.getElementById('testimonialsContainer');
+        const defaultImg = 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=400&auto=format&fit=crop';
+        
+        const html = `
+            <div id="testi_card_${idx}" class="bg-slate-950/60 border border-emerald-500/30 rounded-2xl p-5 hover:border-emerald-400/50 transition duration-200 flex flex-col justify-between">
+                <input type="hidden" name="testimonials[${idx}][id]" value="testi_${Date.now()}">
+                <input type="hidden" name="testimonials[${idx}][img]" id="testi_img_${idx}" value="${defaultImg}">
+                <input type="hidden" name="testimonials[${idx}][is_hidden]" id="testi_hide_input_${idx}" value="0">
+
+                <div>
+                    <div class="flex items-center justify-between gap-2 mb-4">
+                        <span class="text-[10px] uppercase tracking-wider font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-400/10 text-emerald-300 border border-emerald-400/20">
+                            Komentar Baru
+                        </span>
+                        <div class="flex items-center gap-2">
+                            <button type="button" onclick="toggleTestiVisibility(${idx})"
+                                    id="testi_btn_vis_${idx}"
+                                    class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold transition cursor-pointer bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 hover:bg-emerald-500/30">
+                                <span id="testi_icon_vis_${idx}">👁️</span>
+                                <span id="testi_text_vis_${idx}">Tampil</span>
+                            </button>
+                            <button type="button" onclick="removeTestimonial(${idx})"
+                                    class="px-2 py-1 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-300 border border-rose-500/20 text-xs font-bold transition cursor-pointer">
+                                🗑️
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-4 mb-4">
+                        <div class="shrink-0 w-14 h-14 rounded-full overflow-hidden bg-slate-900 border-2 border-emerald-400 flex items-center justify-center">
+                            <img src="${defaultImg}" id="preview_avatar_${idx}"
+                                 alt="Avatar" class="w-full h-full object-cover">
+                        </div>
+
+                        <div class="flex-1 space-y-2">
+                            <div>
+                                <label class="block text-[11px] font-semibold text-slate-300 mb-0.5">Nama Pelanggan</label>
+                                <input type="text" name="testimonials[${idx}][name]" value="" placeholder="Nama Pelanggan" required
+                                       class="w-full text-xs rounded-lg bg-slate-900/80 border border-white/10 px-3 py-1.5 text-white outline-none focus:ring-1 focus:ring-emerald-400">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-semibold text-slate-300 mb-0.5">Profesi / Role</label>
+                                <input type="text" name="testimonials[${idx}][role]" value=""
+                                       placeholder="Contoh: Pegawai Swasta, Ibu Rumah Tangga"
+                                       class="w-full text-xs rounded-lg bg-slate-900/80 border border-white/10 px-3 py-1.5 text-white outline-none focus:ring-1 focus:ring-emerald-400">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="block text-[11px] font-semibold text-slate-300 mb-0.5">Isi Komentar / Ulasan</label>
+                        <textarea name="testimonials[${idx}][text]" rows="3" required placeholder="Tuliskan ulasan pelanggan..."
+                                  class="w-full text-xs rounded-lg bg-slate-900/80 border border-white/10 p-3 text-white placeholder-slate-500 outline-none focus:ring-1 focus:ring-emerald-400 leading-relaxed"></textarea>
+                    </div>
+
+                    <div class="p-3 rounded-xl bg-slate-900/60 border border-white/5 space-y-2">
+                        <span class="text-[11px] font-bold text-slate-300 block">Foto Profil</span>
+                        <div>
+                            <input type="file" name="file_testimonial_${idx}" accept="image/*"
+                                   onchange="previewFile(event, 'preview_avatar_${idx}')"
+                                   class="w-full text-xs text-slate-400 file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:text-[11px] file:font-bold file:bg-emerald-500/20 file:text-emerald-300 hover:file:bg-emerald-500/30 file:cursor-pointer cursor-pointer">
+                        </div>
+                        <div>
+                            <input type="url" name="url_testimonial_${idx}"
+                                   placeholder="Atau URL foto: https://..."
+                                   class="w-full text-xs rounded-lg bg-slate-950/80 border border-white/10 px-3 py-1.5 text-white placeholder-slate-600 outline-none focus:ring-1 focus:ring-emerald-400">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `;
+        container.insertAdjacentHTML('beforeend', html);
     }
     </script>
 

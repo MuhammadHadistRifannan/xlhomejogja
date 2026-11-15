@@ -60,6 +60,12 @@ class PosterService
                 'description' => 'Poster ketentuan dan rincian promo tambahan.',
                 'default' => 'https://www.image2url.com/r2/default/images/1779505591349-bf0822dd-4463-4b8a-a8a5-7e93b6c154c2.png',
             ],
+            'coverage_banner' => [
+                'label'       => 'Banner Bawah Cek Coverage',
+                'section'     => 'Coverage Area',
+                'description' => 'Banner promosi yang tampil tepat di bawah form Cek Coverage Area.',
+                'default'     => 'https://www.image2url.com/r2/default/images/1786067794115-ed971ec7-9db8-4211-8959-bba7013ab18a.png',
+            ],
             'video_1_file' => [
                 'label'       => 'File / URL Video 1',
                 'section'     => 'Video Experience',

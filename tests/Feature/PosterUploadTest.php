@@ -90,4 +90,34 @@ class PosterUploadTest extends TestCase
         $response->assertRedirect(route('admin.dashboard'));
         $this->assertTrue(PosterService::isVisible('hero_banner'));
     }
+
+    public function test_admin_can_update_coverage_banner_and_testimonials(): void
+    {
+        // 1. Update coverage banner
+        $response = $this->withSession(['admin_authenticated' => true])
+            ->post(route('admin.posters.update'), [
+                'url_coverage_banner' => 'https://example.com/custom-coverage-banner.webp',
+                'testimonials' => [
+                    [
+                        'id' => 'testi_1',
+                        'name' => 'Budi Santoso',
+                        'role' => 'Software Engineer',
+                        'text' => 'Koneksi mantap tanpa gangguan!',
+                        'img' => 'https://example.com/budi.jpg',
+                        'is_hidden' => '0',
+                    ],
+                ],
+            ]);
+
+        $response->assertRedirect(route('admin.dashboard'));
+        $this->assertEquals('https://example.com/custom-coverage-banner.webp', PosterService::get('coverage_banner'));
+
+        $testis = \App\Services\TestimonialService::all();
+        $this->assertEquals('Budi Santoso', $testis[0]['name']);
+        $this->assertEquals('Koneksi mantap tanpa gangguan!', $testis[0]['text']);
+
+        // Reset
+        PosterService::set('coverage_banner', null);
+        @unlink(storage_path('app/testimonials.json'));
+    }
 }

@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Services\AdminAuthService;
 use App\Services\ImageOptimizerService;
 use App\Services\PosterService;
+use App\Services\TestimonialService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 
@@ -91,8 +92,9 @@ class AdminController extends Controller
     {
         $slots = PosterService::slots();
         $saved = PosterService::all();
+        $testimonials = TestimonialService::all();
 
-        return view('admin.dashboard', compact('slots', 'saved'));
+        return view('admin.dashboard', compact('slots', 'saved', 'testimonials'));
     }
 
     /**
@@ -180,6 +182,49 @@ class AdminController extends Controller
             }
         }
 
-        return redirect()->route('admin.dashboard')->with('success', 'Semua poster dan banner berhasil diperbarui!');
+        // Proses update komentar / testimoni pelanggan jika dikirim
+        if ($request->has('testimonials')) {
+            $inputTestimonials = $request->input('testimonials', []);
+            $processed = [];
+
+            foreach ($inputTestimonials as $i => $item) {
+                $name = trim($item['name'] ?? '');
+                $role = trim($item['role'] ?? '');
+                $text = trim($item['text'] ?? '');
+                $img = trim($item['img'] ?? '');
+                $isHidden = !empty($item['is_hidden']) && ($item['is_hidden'] === '1' || $item['is_hidden'] === 1 || $item['is_hidden'] === true);
+
+                // Cek upload foto avatar profil baru
+                if ($request->hasFile("file_testimonial_{$i}")) {
+                    $file = $request->file("file_testimonial_{$i}");
+                    if ($file->isValid()) {
+                        $filename = ImageOptimizerService::optimizeToWebp($file, $uploadDir, "avatar_{$i}");
+                        $img = "/uploads/posters/{$filename}";
+                    }
+                }
+
+                // Cek jika ada input URL foto baru
+                if ($request->filled("url_testimonial_{$i}")) {
+                    $img = trim($request->input("url_testimonial_{$i}"));
+                }
+
+                if (!empty($name) || !empty($text)) {
+                    $processed[] = [
+                        'id'        => $item['id'] ?? ('testi_' . ($i + 1)),
+                        'name'      => $name ?: 'Pelanggan',
+                        'role'      => $role,
+                        'img'       => $img ?: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=400&auto=format&fit=crop',
+                        'text'      => $text,
+                        'is_hidden' => $isHidden,
+                    ];
+                }
+            }
+
+            if (!empty($processed)) {
+                TestimonialService::save($processed);
+            }
+        }
+
+        return redirect()->route('admin.dashboard')->with('success', 'Semua banner, video, dan komentar berhasil diperbarui!');
     }
 }
