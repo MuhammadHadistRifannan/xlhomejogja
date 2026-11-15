@@ -25,7 +25,7 @@
                                 ✔ Biaya Instalasi Rp.111.000 <br>
                                 ✔ Streaming stabil
                             </div>
-                            <a href="https://wa.me/6285942116452?text=Halo Admin XL SATU, saya ingin pasang paket XL Satu Starter 20 Mbps" class="compact-btn">Pasang Sekarang</a>
+                            <a href="https://wa.me/6283176405868?text=Halo Admin XL SATU, saya ingin pasang paket XL Satu Starter 20 Mbps" class="compact-btn">Pasang Sekarang</a>
                         </div>
                         <div class="speed-circle">
                             <span class="speed-number">20</span>
@@ -46,7 +46,7 @@
                                 ✔ Gaming lancar <br>
                                 ✔ Hingga 10 perangkat
                             </div>
-                            <a href="https://wa.me/6285942116452?text=Halo Admin XL SATU, saya ingin pasang paket 250 Mbps" class="compact-btn">Pasang Sekarang</a>
+                            <a href="https://wa.me/6283176405868?text=Halo Admin XL SATU, saya ingin pasang paket 250 Mbps" class="compact-btn">Pasang Sekarang</a>
                         </div>
                         <div class="speed-circle">
                             <span class="speed-number">250</span>
@@ -67,7 +67,7 @@
                                 ✔ Streaming ultra HD <br>
                                 ✔ Hingga 15 perangkat
                             </div>
-                            <a href="https://wa.me/6285942116452?text=Halo Admin XL SATU, saya ingin pasang paket 350 Mbps" class="compact-btn">Pasang Sekarang</a>
+                            <a href="https://wa.me/6283176405868?text=Halo Admin XL SATU, saya ingin pasang paket 350 Mbps" class="compact-btn">Pasang Sekarang</a>
                         </div>
                         <div class="speed-circle">
                             <span class="speed-number">350</span>
@@ -88,7 +88,7 @@
                                 ✔ Content creator <br>
                                 ✔ Hingga 20 perangkat
                             </div>
-                            <a href="https://wa.me/6285942116452?text=Halo Admin XL SATU, saya ingin pasang paket 400 Mbps" class="compact-btn">Pasang Sekarang</a>
+                            <a href="https://wa.me/6283176405868?text=Halo Admin XL SATU, saya ingin pasang paket 400 Mbps" class="compact-btn">Pasang Sekarang</a>
                         </div>
                         <div class="speed-circle">
                             <span class="speed-number">400</span>
@@ -109,7 +109,7 @@
                                 ✔ Latency rendah <br>
                                 ✔ Unlimited device
                             </div>
-                            <a href="https://wa.me/6285942116452?text=Halo Admin XL SATU, saya ingin pasang paket 600 Mbps" class="compact-btn">Pasang Sekarang</a>
+                            <a href="https://wa.me/6283176405868?text=Halo Admin XL SATU, saya ingin pasang paket 600 Mbps" class="compact-btn">Pasang Sekarang</a>
                         </div>
                         <div class="speed-circle">
                             <span class="speed-number">600</span>
@@ -130,7 +130,7 @@
                                 ✔ Internet super cepat <br>
                                 ✔ Support prioritas
                             </div>
-                            <a href="https://wa.me/6285942116452?text=Halo Admin XL SATU, saya ingin pasang paket 1 Gbps" class="compact-btn">Pasang Sekarang</a>
+                            <a href="https://wa.me/6283176405868?text=Halo Admin XL SATU, saya ingin pasang paket 1 Gbps" class="compact-btn">Pasang Sekarang</a>
                         </div>
                         <div class="speed-circle">
                             <span class="speed-number">1G</span>

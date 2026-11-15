@@ -23,7 +23,7 @@
                         <span>/bulan</span>
                     </div>
                     <p class="fwa-ppn">Harga sudah termasuk PPN 11%</p>
-                    <a href="https://wa.me/6285942116452?text=Halo%20kak%2C%20saya%20tertarik%20paket%20FWA%20XL%20SATU%20100%20Mbps%20bulanan." class="fwa-order-btn">
+                    <a href="https://wa.me/6283176405868?text=Halo%20kak%2C%20saya%20tertarik%20paket%20FWA%20XL%20SATU%20100%20Mbps%20bulanan." class="fwa-order-btn">
                         <span>Pasang Sekarang</span>
                         <b>&rarr;</b>
                     </a>
@@ -73,7 +73,7 @@
                         ✔ Cocok rumah kecil <br>
                         ✔ Internet stabil
                     </div>
-                    <a href="https://wa.me/6285942116452?text=Halo Admin XL SATU, saya ingin pasang FWA 50 Mbps" class="compact-btn">Pasang Sekarang</a>
+                    <a href="https://wa.me/6283176405868?text=Halo Admin XL SATU, saya ingin pasang FWA 50 Mbps" class="compact-btn">Pasang Sekarang</a>
                 </div>
                 <div class="speed-circle">
                     <span class="speed-number">50</span>
@@ -95,7 +95,7 @@
                         ✔ Streaming & gaming <br>
                         ✔ Banyak perangkat
                     </div>
-                    <a href="https://wa.me/6285942116452?text=Halo Admin XL SATU, saya ingin pasang FWA 100 Mbps" class="compact-btn">Pasang Sekarang</a>
+                    <a href="https://wa.me/6283176405868?text=Halo Admin XL SATU, saya ingin pasang FWA 100 Mbps" class="compact-btn">Pasang Sekarang</a>
                 </div>
                 <div class="speed-circle">
                     <span class="speed-number">100</span>

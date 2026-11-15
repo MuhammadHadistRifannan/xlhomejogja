@@ -61,7 +61,7 @@ document.querySelectorAll("[data-wa]").forEach(btn => {
 });
 
 // === Coverage Checker ===
-const WHATSAPP_NUMBER = "6285942116452";
+const WHATSAPP_NUMBER = "6283176405868";
 const GOOGLE_SHEET_WEBAPP = "https://script.google.com/macros/s/XXXXXXXXXXXXXXXXXXXX/exec";
 let currentLat = "";
 let currentLng = "";
