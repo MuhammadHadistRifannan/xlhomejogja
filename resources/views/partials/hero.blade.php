@@ -14,12 +14,16 @@
             <a href="#promo" class="text-white underline underline-offset-4">Lihat Promo Pelanggan →</a>
         </div>
 
-        <img src="https://i.imghippo.com/files/rot3442HQ.png" alt="XLHOME Hero" class="mt-8 max-w-full">
+        <img src="https://i.imghippo.com/files/rot3442HQ.png" alt="XLHOME Hero" class="mt-8 max-w-full max-h-[380px] sm:max-h-[440px] object-contain mx-auto block">
     </div>
 </section>
 
 @if(\App\Services\PosterService::isVisible('hero_banner'))
-    <div class="w-full overflow-hidden">
-        <img src="{{ \App\Services\PosterService::get('hero_banner') }}" alt="Banner Promo" class="w-full h-auto block">
-    </div>
+    <section class="max-w-5xl mx-auto px-4 sm:px-6 my-8 sm:my-12">
+        <div class="w-full overflow-hidden rounded-2xl sm:rounded-3xl shadow-lg border border-slate-100 bg-white hover:shadow-xl transition-shadow duration-300">
+            <img src="{{ \App\Services\PosterService::get('hero_banner') }}"
+                 alt="Banner Promo XLHOME"
+                 class="w-full max-h-[380px] sm:max-h-[440px] object-cover sm:object-contain mx-auto block">
+        </div>
+    </section>
 @endif

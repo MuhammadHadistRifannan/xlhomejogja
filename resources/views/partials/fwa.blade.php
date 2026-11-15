@@ -9,8 +9,12 @@
         </div>
 
         @if(\App\Services\PosterService::isVisible('fwa_banner_1'))
-            <div class="w-full overflow-hidden my-4 sm:my-6 rounded-2xl">
-                <img src="{{ \App\Services\PosterService::get('fwa_banner_1') }}" alt="Banner FWA" class="w-full h-auto block">
+            <div class="max-w-5xl mx-auto my-8 sm:my-10 px-2 sm:px-0">
+                <div class="w-full overflow-hidden rounded-2xl sm:rounded-3xl shadow-md border border-slate-100/90 bg-white hover:shadow-lg transition-shadow duration-300">
+                    <img src="{{ \App\Services\PosterService::get('fwa_banner_1') }}"
+                         alt="Banner FWA XLHOME"
+                         class="w-full max-h-[360px] sm:max-h-[400px] object-cover sm:object-contain mx-auto block">
+                </div>
             </div>
         @endif
 
@@ -59,8 +63,12 @@
         </div>
 
         @if(\App\Services\PosterService::isVisible('fwa_banner_3'))
-            <div class="w-full overflow-hidden my-6 sm:my-8 rounded-2xl">
-                <img src="{{ \App\Services\PosterService::get('fwa_banner_3') }}" alt="Banner FWA Device" class="w-full h-auto block">
+            <div class="max-w-5xl mx-auto my-8 sm:my-12 px-2 sm:px-0">
+                <div class="w-full overflow-hidden rounded-2xl sm:rounded-3xl shadow-md border border-slate-100/90 bg-white hover:shadow-lg transition-shadow duration-300">
+                    <img src="{{ \App\Services\PosterService::get('fwa_banner_3') }}"
+                         alt="Banner FWA Device XLHOME"
+                         class="w-full max-h-[360px] sm:max-h-[400px] object-cover sm:object-contain mx-auto block">
+                </div>
             </div>
         @endif
 
@@ -114,7 +122,11 @@
 </section>
 
 @if(\App\Services\PosterService::isVisible('fwa_banner_4'))
-    <div class="w-full overflow-hidden">
-        <img src="{{ \App\Services\PosterService::get('fwa_banner_4') }}" alt="Banner Promo FWA" class="w-full h-auto block">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 my-10 sm:my-14">
+        <div class="w-full overflow-hidden rounded-2xl sm:rounded-3xl shadow-lg border border-slate-100 bg-white hover:shadow-xl transition-shadow duration-300">
+            <img src="{{ \App\Services\PosterService::get('fwa_banner_4') }}"
+                 alt="Banner Promo FWA XLHOME"
+                 class="w-full max-h-[380px] sm:max-h-[440px] object-cover sm:object-contain mx-auto block">
+        </div>
     </div>
 @endif

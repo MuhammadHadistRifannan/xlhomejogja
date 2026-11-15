@@ -62,20 +62,22 @@
     📡 Cek Coverage
 </button>
 
-<div class="max-w-6xl mx-auto px-4 sm:px-6">
-    <div class="mt-10">
+<div class="max-w-5xl mx-auto px-4 sm:px-6">
+    <div class="mt-8 sm:mt-10 text-center">
         <a href="https://wa.me/6283176405868?text=Halo%2C%20saya%20siap%20berlangganan%20XLHOME.%20Mohon%20dipandu%20dari%20cek%20area%20hingga%20instalasi."
            target="_blank" rel="noopener"
-           class="inline-flex items-center justify-center w-full sm:w-auto bg-brand-700 hover:bg-brand-800 text-white font-semibold px-6 py-3 rounded-xl shadow-card">
+           class="inline-flex items-center justify-center w-full sm:w-auto bg-brand-700 hover:bg-brand-800 text-white font-semibold px-8 py-3.5 rounded-xl shadow-card hover:shadow-lg transition">
             Daftar Sekarang via WhatsApp
         </a>
     </div>
 </div>
 
 @if(\App\Services\PosterService::isVisible('coverage_banner') && \App\Services\PosterService::get('coverage_banner'))
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 my-8">
-        <div class="w-full overflow-hidden rounded-2xl shadow-sm">
-            <img src="{{ \App\Services\PosterService::get('coverage_banner') }}" alt="Banner Bawah Coverage" class="w-full h-auto block">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 my-10 sm:my-14">
+        <div class="w-full overflow-hidden rounded-2xl sm:rounded-3xl shadow-lg border border-slate-100 bg-white hover:shadow-xl transition-shadow duration-300">
+            <img src="{{ \App\Services\PosterService::get('coverage_banner') }}"
+                 alt="Banner Bawah Coverage XLHOME"
+                 class="w-full max-h-[380px] sm:max-h-[440px] object-cover sm:object-contain mx-auto block">
         </div>
     </div>
 @endif
