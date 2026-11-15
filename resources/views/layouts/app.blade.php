@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>XLHome — Solusi Internet Rumah & Hiburan</title>
+    <title>XLHOME — Solusi Internet Rumah & Hiburan</title>
     <meta name="description" content="Nikmati internet unlimited yang lebih kencang. Cek area, lihat promo, dan berlangganan sekarang." />
     @php
         $faviconUrl = \App\Services\PosterService::get('site_favicon')

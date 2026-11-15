@@ -128,6 +128,12 @@ class AdminController extends Controller
         $saved = PosterService::all();
 
         foreach ($slots as $key => $slotInfo) {
+            // Simpan status Hide / Show banner
+            if ($request->has("hide_{$key}")) {
+                $shouldHide = $request->input("hide_{$key}") === '1';
+                PosterService::setVisibility($key, !$shouldHide);
+            }
+
             // Cek apakah ada permintaan reset ke default
             if ($request->has("reset_{$key}")) {
                 if (!empty($saved[$key]) && str_starts_with($saved[$key], '/uploads/posters/')) {

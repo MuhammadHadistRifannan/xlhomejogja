@@ -118,6 +118,38 @@ class PosterService
     }
 
     /**
+     * Cek apakah slot banner berstatus ditampilkan (visible).
+     */
+    public static function isVisible(string $key): bool
+    {
+        $saved = self::all();
+        if (isset($saved["hide_{$key}"])) {
+            return !$saved["hide_{$key}"];
+        }
+        return true;
+    }
+
+    /**
+     * Atur status visibilitas banner (Show / Hide).
+     */
+    public static function setVisibility(string $key, bool $visible): void
+    {
+        $saved = self::all();
+        if ($visible) {
+            unset($saved["hide_{$key}"]);
+        } else {
+            $saved["hide_{$key}"] = true;
+        }
+
+        $dir = dirname(self::getStoragePath());
+        if (!is_dir($dir)) {
+            mkdir($dir, 0755, true);
+        }
+
+        file_put_contents(self::getStoragePath(), json_encode($saved, JSON_PRETTY_PRINT));
+    }
+
+    /**
      * Dapatkan URL poster untuk key tertentu (dengan fallback ke default).
      */
     public static function get(string $key): string

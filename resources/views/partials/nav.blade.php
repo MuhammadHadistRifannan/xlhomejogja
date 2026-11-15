@@ -2,13 +2,15 @@
 <header class="sticky top-0 z-50 bg-white/90 backdrop-blur border-b border-slate-100">
     <div class="max-w-6xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between">
         @php $logoUrl = \App\Services\PosterService::get('site_logo'); @endphp
-        <div class="flex items-center gap-4">
+        <div class="flex items-center gap-3">
             @if($logoUrl)
-                <img src="{{ $logoUrl }}" alt="Logo XLHome" class="h-10 w-auto object-contain max-w-[160px]">
+                <img src="{{ $logoUrl }}" alt="Logo XLHOME" class="h-10 w-auto object-contain max-w-[160px]">
             @else
-                <div class="w-9 h-9 rounded-md bg-brand-900 grid place-items-center text-white font-black text-xs">Xl</div>
-                <div class="w-[2px] h-6 bg-slate-200"></div>
-                <div class="w-10 h-9 rounded-md bg-emerald-500 grid place-items-center text-white font-black text-xs">Home</div>
+                <div class="flex items-center gap-2">
+                    <div class="px-2.5 h-9 rounded-lg bg-brand-900 grid place-items-center text-white font-black text-sm tracking-wider">XL</div>
+                    <div class="w-[2px] h-6 bg-slate-200"></div>
+                    <div class="px-3 h-9 rounded-lg bg-emerald-500 grid place-items-center text-white font-black text-sm tracking-wider">HOME</div>
+                </div>
             @endif
         </div>
         <button id="btnMenu"

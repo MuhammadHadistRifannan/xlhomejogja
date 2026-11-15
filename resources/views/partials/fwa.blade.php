@@ -8,7 +8,11 @@
             <p>Paket Internet Jaringan 5G FWA ( Fixed Wireless Acces) jaringan tanpa kabel</p>
         </div>
 
-        <img src="{{ \App\Services\PosterService::get('fwa_banner_1') }}" alt="Banner FWA" class="w-full h-auto">
+        @if(\App\Services\PosterService::isVisible('fwa_banner_1'))
+            <div class="w-full overflow-hidden my-4 sm:my-6 rounded-2xl">
+                <img src="{{ \App\Services\PosterService::get('fwa_banner_1') }}" alt="Banner FWA" class="w-full h-auto block">
+            </div>
+        @endif
 
         {{-- FWA Bulanan 100 Mbps --}}
         <div class="fwa-monthly-card">
@@ -23,7 +27,7 @@
                         <span>/bulan</span>
                     </div>
                     <p class="fwa-ppn">Harga sudah termasuk PPN 11%</p>
-                    <a href="https://wa.me/6283176405868?text=Halo%20kak%2C%20saya%20tertarik%20paket%20FWA%20XL%20SATU%20100%20Mbps%20bulanan." class="fwa-order-btn">
+                    <a href="https://wa.me/6283176405868?text=Halo%20kak%2C%20saya%20tertarik%20paket%20FWA%20XLHOME%20100%20Mbps%20bulanan." class="fwa-order-btn">
                         <span>Pasang Sekarang</span>
                         <b>&rarr;</b>
                     </a>
@@ -54,8 +58,11 @@
             </div>
         </div>
 
-        <img src="{{ \App\Services\PosterService::get('fwa_banner_3') }}" alt="" class="w-full h-auto">
-        <br>
+        @if(\App\Services\PosterService::isVisible('fwa_banner_3'))
+            <div class="w-full overflow-hidden my-6 sm:my-8 rounded-2xl">
+                <img src="{{ \App\Services\PosterService::get('fwa_banner_3') }}" alt="Banner FWA Device" class="w-full h-auto block">
+            </div>
+        @endif
 
         <div class="fwa-grid">
             {{-- FWA 50 --}}
@@ -106,4 +113,8 @@
     </div>
 </section>
 
-<img src="{{ \App\Services\PosterService::get('fwa_banner_4') }}" alt="Banner Promo" class="w-full h-auto">
+@if(\App\Services\PosterService::isVisible('fwa_banner_4'))
+    <div class="w-full overflow-hidden">
+        <img src="{{ \App\Services\PosterService::get('fwa_banner_4') }}" alt="Banner Promo FWA" class="w-full h-auto block">
+    </div>
+@endif

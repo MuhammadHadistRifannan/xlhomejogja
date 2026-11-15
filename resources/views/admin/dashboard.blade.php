@@ -15,10 +15,10 @@
     {{-- Top Navbar --}}
     <header class="sticky top-0 z-50 bg-slate-950/80 backdrop-blur border-b border-white/10 px-4 sm:px-8 py-3.5 flex items-center justify-between">
         <div class="flex items-center gap-3">
-            <div class="w-8 h-8 rounded-lg bg-brand-900 grid place-items-center text-white font-black text-xs">Xl</div>
+            <div class="w-8 h-8 rounded-lg bg-brand-900 grid place-items-center text-white font-black text-xs">XL</div>
             <div class="w-[2px] h-5 bg-white/20"></div>
-            <div class="w-9 h-8 rounded-lg bg-emerald-500 grid place-items-center text-white font-black text-xs">Home</div>
-            <span class="ml-2 font-bold text-sm tracking-wide text-cyan-300 hidden sm:inline">CMS Manager</span>
+            <div class="px-2 h-8 rounded-lg bg-emerald-500 grid place-items-center text-white font-black text-xs tracking-wider">HOME</div>
+            <span class="ml-2 font-bold text-sm tracking-wide text-cyan-300 hidden sm:inline">CMS Manager — XLHOME</span>
         </div>
 
         <div class="flex items-center gap-3">
@@ -124,9 +124,9 @@
                                      alt="Logo Preview" class="max-h-full max-w-full object-contain">
                             @else
                                 <div id="preview_{{ $logoKey }}" class="flex items-center gap-2">
-                                    <div class="w-9 h-9 rounded-md bg-brand-900 grid place-items-center text-white font-black text-xs">Xl</div>
+                                    <div class="px-2.5 h-9 rounded-lg bg-brand-900 grid place-items-center text-white font-black text-sm tracking-wider">XL</div>
                                     <div class="w-[2px] h-6 bg-slate-300"></div>
-                                    <div class="w-10 h-9 rounded-md bg-emerald-500 grid place-items-center text-white font-black text-xs">Home</div>
+                                    <div class="px-3 h-9 rounded-lg bg-emerald-500 grid place-items-center text-white font-black text-sm tracking-wider">HOME</div>
                                 </div>
                             @endif
                         </div>
@@ -237,8 +237,10 @@
                             $vPosterIsCustom = !empty($saved[$vPosterKey]);
                             $vFileUrl = $vFileIsCustom ? $saved[$vFileKey] : $vFileSlot['default'];
                             $vPosterUrl = $vPosterIsCustom ? $saved[$vPosterKey] : $vPosterSlot['default'];
+                            $vIsVisible = \App\Services\PosterService::isVisible($vFileKey);
                         @endphp
-                        <div class="bg-slate-950/60 border border-blue-500/30 rounded-2xl p-5 hover:border-blue-400/50 transition duration-200 flex flex-col justify-between">
+                        <input type="hidden" name="hide_{{ $vFileKey }}" id="hide_input_{{ $vFileKey }}" value="{{ $vIsVisible ? '0' : '1' }}">
+                        <div id="card_{{ $vFileKey }}" class="bg-slate-950/60 border border-blue-500/30 rounded-2xl p-5 hover:border-blue-400/50 transition duration-200 flex flex-col justify-between {{ $vIsVisible ? '' : 'opacity-60 grayscale-[30%]' }}">
                             <div>
                                 <div class="flex items-center justify-between gap-2 mb-3">
                                     <div class="flex items-center gap-2">
@@ -251,6 +253,15 @@
                                             <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-800 text-slate-400 border border-white/5">Default</span>
                                         @endif
                                     </div>
+
+                                    {{-- Button Toggle Hide / Show Video --}}
+                                    <button type="button" onclick="toggleVisibility('{{ $vFileKey }}')"
+                                            id="btn_vis_{{ $vFileKey }}"
+                                            title="Klik untuk tampilkan / sembunyikan video ini di web"
+                                            class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold transition cursor-pointer {{ $vIsVisible ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 hover:bg-emerald-500/30' : 'bg-rose-500/20 text-rose-300 border border-rose-500/40 hover:bg-rose-500/30' }}">
+                                        <span id="icon_vis_{{ $vFileKey }}">{!! $vIsVisible ? '👁️' : '🚫' !!}</span>
+                                        <span id="text_vis_{{ $vFileKey }}">{{ $vIsVisible ? 'Tampil' : 'Disembunyikan' }}</span>
+                                    </button>
                                 </div>
 
                                 {{-- Video & Poster Previews side by side --}}
@@ -351,30 +362,43 @@
                     @php
                         $isCustom = !empty($saved[$key]);
                         $currentUrl = $isCustom ? $saved[$key] : $slot['default'];
+                        $isVisible = \App\Services\PosterService::isVisible($key);
                     @endphp
 
-                    <div class="bg-slate-950/60 border border-white/10 rounded-2xl p-5 flex flex-col justify-between hover:border-cyan-500/40 transition duration-200">
+                    <input type="hidden" name="hide_{{ $key }}" id="hide_input_{{ $key }}" value="{{ $isVisible ? '0' : '1' }}">
+
+                    <div id="card_{{ $key }}" class="bg-slate-950/60 border border-white/10 rounded-2xl p-5 flex flex-col justify-between hover:border-cyan-500/40 transition duration-200 {{ $isVisible ? '' : 'opacity-60 grayscale-[30%]' }}">
                         
                         <div>
                             {{-- Header Card --}}
                             <div class="flex items-start justify-between gap-2 mb-3">
                                 <div>
-                                    <span class="text-[10px] uppercase tracking-wider font-extrabold px-2.5 py-0.5 rounded-full bg-cyan-400/10 text-cyan-300 border border-cyan-400/20">
-                                        {{ $slot['section'] }}
-                                    </span>
-                                    <h3 class="font-extrabold text-base text-white mt-1.5">{{ $slot['label'] }}</h3>
+                                    <div class="flex items-center gap-2 mb-1.5">
+                                        <span class="text-[10px] uppercase tracking-wider font-extrabold px-2.5 py-0.5 rounded-full bg-cyan-400/10 text-cyan-300 border border-cyan-400/20">
+                                            {{ $slot['section'] }}
+                                        </span>
+                                        @if($isCustom)
+                                            <span class="shrink-0 text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                                                Custom
+                                            </span>
+                                        @else
+                                            <span class="shrink-0 text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-800 text-slate-400 border border-white/5">
+                                                Default
+                                            </span>
+                                        @endif
+                                    </div>
+                                    <h3 class="font-extrabold text-base text-white">{{ $slot['label'] }}</h3>
                                     <p class="text-slate-400 text-xs mt-0.5 leading-relaxed">{{ $slot['description'] }}</p>
                                 </div>
 
-                                @if($isCustom)
-                                    <span class="shrink-0 text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
-                                        Custom
-                                    </span>
-                                @else
-                                    <span class="shrink-0 text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-800 text-slate-400 border border-white/5">
-                                        Default
-                                    </span>
-                                @endif
+                                {{-- Button Toggle Hide / Show Banner --}}
+                                <button type="button" onclick="toggleVisibility('{{ $key }}')"
+                                        id="btn_vis_{{ $key }}"
+                                        title="Klik untuk tampilkan / sembunyikan banner ini di web"
+                                        class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold transition cursor-pointer {{ $isVisible ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 hover:bg-emerald-500/30' : 'bg-rose-500/20 text-rose-300 border border-rose-500/40 hover:bg-rose-500/30' }}">
+                                    <span id="icon_vis_{{ $key }}">{!! $isVisible ? '👁️' : '🚫' !!}</span>
+                                    <span id="text_vis_{{ $key }}">{{ $isVisible ? 'Tampil' : 'Disembunyikan' }}</span>
+                                </button>
                             </div>
 
                             {{-- Image Preview --}}
@@ -491,6 +515,41 @@
     </div>
 
     <script>
+    function toggleVisibility(key) {
+        const input = document.getElementById('hide_input_' + key);
+        const btn = document.getElementById('btn_vis_' + key);
+        const icon = document.getElementById('icon_vis_' + key);
+        const text = document.getElementById('text_vis_' + key);
+        const card = document.getElementById('card_' + key);
+
+        if (!input) return;
+
+        const currentlyHidden = input.value === '1';
+        if (currentlyHidden) {
+            // Ubah ke Show (Tampil)
+            input.value = '0';
+            if (text) text.innerText = 'Tampil';
+            if (icon) icon.innerText = '👁️';
+            if (btn) {
+                btn.className = 'shrink-0 inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold transition cursor-pointer bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 hover:bg-emerald-500/30';
+            }
+            if (card) {
+                card.classList.remove('opacity-60', 'grayscale-[30%]');
+            }
+        } else {
+            // Ubah ke Hide (Disembunyikan)
+            input.value = '1';
+            if (text) text.innerText = 'Disembunyikan';
+            if (icon) icon.innerText = '🚫';
+            if (btn) {
+                btn.className = 'shrink-0 inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold transition cursor-pointer bg-rose-500/20 text-rose-300 border border-rose-500/40 hover:bg-rose-500/30';
+            }
+            if (card) {
+                card.classList.add('opacity-60', 'grayscale-[30%]');
+            }
+        }
+    }
+
     function previewVideo(event, videoId) {
         const file = event.target.files[0];
         if (!file) return;

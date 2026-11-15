@@ -21,11 +21,11 @@
         {{-- Header Logo --}}
         <div class="text-center mb-8">
             <div class="inline-flex items-center gap-3 mb-4">
-                <div class="w-10 h-10 rounded-xl bg-brand-900 grid place-items-center text-white font-black text-sm">Xl</div>
+                <div class="w-10 h-10 rounded-xl bg-brand-900 grid place-items-center text-white font-black text-sm">XL</div>
                 <div class="w-[2px] h-6 bg-white/20"></div>
-                <div class="w-11 h-10 rounded-xl bg-emerald-500 grid place-items-center text-white font-black text-sm">Home</div>
+                <div class="px-3 h-10 rounded-xl bg-emerald-500 grid place-items-center text-white font-black text-sm tracking-wider">HOME</div>
             </div>
-            <h1 class="text-2xl font-black text-white">Panel CMS Poster</h1>
+            <h1 class="text-2xl font-black text-white">Panel CMS XLHOME</h1>
             <p class="text-slate-400 text-xs mt-1">Masuk untuk mengelola banner &amp; poster landing page</p>
         </div>
 

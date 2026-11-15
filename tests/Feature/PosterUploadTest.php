@@ -66,4 +66,28 @@ class PosterUploadTest extends TestCase
         // Reset
         PosterService::set('video_1_file', null);
     }
+
+    public function test_admin_can_hide_and_show_banners(): void
+    {
+        // By default hero_banner is visible
+        $this->assertTrue(PosterService::isVisible('hero_banner'));
+
+        // Admin hides hero_banner
+        $response = $this->withSession(['admin_authenticated' => true])
+            ->post(route('admin.posters.update'), [
+                'hide_hero_banner' => '1',
+            ]);
+
+        $response->assertRedirect(route('admin.dashboard'));
+        $this->assertFalse(PosterService::isVisible('hero_banner'));
+
+        // Admin shows hero_banner again
+        $response = $this->withSession(['admin_authenticated' => true])
+            ->post(route('admin.posters.update'), [
+                'hide_hero_banner' => '0',
+            ]);
+
+        $response->assertRedirect(route('admin.dashboard'));
+        $this->assertTrue(PosterService::isVisible('hero_banner'));
+    }
 }

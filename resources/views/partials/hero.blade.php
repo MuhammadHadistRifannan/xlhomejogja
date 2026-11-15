@@ -2,7 +2,7 @@
 <section id="hero" class="bg-brand-900">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20">
         <h1 class="text-white text-3xl sm:text-4xl font-extrabold leading-tight max-w-3xl">
-            SATU Solusi Provider Internet <br class="hidden sm:block"> Rumah &amp; Hiburan
+            XLHOME Solusi Provider Internet <br class="hidden sm:block"> Rumah &amp; Hiburan
         </h1>
         <p class="mt-2 text-white/80 font-extrabold text-2xl sm:text-3xl">#JadiLebihTerkoneksi</p>
 
@@ -14,8 +14,12 @@
             <a href="#promo" class="text-white underline underline-offset-4">Lihat Promo Pelanggan →</a>
         </div>
 
-        <img src="https://i.imghippo.com/files/rot3442HQ.png" alt="XLHome Hero" class="mt-8 max-w-full">
+        <img src="https://i.imghippo.com/files/rot3442HQ.png" alt="XLHOME Hero" class="mt-8 max-w-full">
     </div>
 </section>
 
-<img src="{{ \App\Services\PosterService::get('hero_banner') }}" alt="Banner Promo" class="w-full h-auto">
+@if(\App\Services\PosterService::isVisible('hero_banner'))
+    <div class="w-full overflow-hidden">
+        <img src="{{ \App\Services\PosterService::get('hero_banner') }}" alt="Banner Promo" class="w-full h-auto block">
+    </div>
+@endif
