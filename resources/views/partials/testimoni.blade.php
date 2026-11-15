@@ -4,7 +4,7 @@
 @endphp
 
 @if(count($testimonials) > 0)
-<section id="testimoni" class="py-14 sm:py-20 bg-slate-50">
+<section id="testimoni" class="scroll-mt-20 py-14 sm:py-20 bg-slate-50">
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
         <div class="mb-8">
             <p class="text-brand-700 font-semibold tracking-wide uppercase text-xs">Testimoni</p>

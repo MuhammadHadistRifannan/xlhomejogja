@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Services\AdminAuthService;
 use App\Services\ImageOptimizerService;
 use App\Services\PosterService;
+use App\Services\SocialService;
 use App\Services\TestimonialService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
@@ -93,8 +94,9 @@ class AdminController extends Controller
         $slots = PosterService::slots();
         $saved = PosterService::all();
         $testimonials = TestimonialService::all();
+        $socials = SocialService::all();
 
-        return view('admin.dashboard', compact('slots', 'saved', 'testimonials'));
+        return view('admin.dashboard', compact('slots', 'saved', 'testimonials', 'socials'));
     }
 
     /**
@@ -123,7 +125,7 @@ class AdminController extends Controller
 
         $uploadDir = public_path('uploads/posters');
 
-        if (!is_dir($uploadDir)) {
+        if (! is_dir($uploadDir)) {
             mkdir($uploadDir, 0755, true);
         }
 
@@ -133,18 +135,19 @@ class AdminController extends Controller
             // Simpan status Hide / Show banner
             if ($request->has("hide_{$key}")) {
                 $shouldHide = $request->input("hide_{$key}") === '1';
-                PosterService::setVisibility($key, !$shouldHide);
+                PosterService::setVisibility($key, ! $shouldHide);
             }
 
             // Cek apakah ada permintaan reset ke default
             if ($request->has("reset_{$key}")) {
-                if (!empty($saved[$key]) && str_starts_with($saved[$key], '/uploads/posters/')) {
+                if (! empty($saved[$key]) && str_starts_with($saved[$key], '/uploads/posters/')) {
                     $oldPath = public_path(ltrim($saved[$key], '/'));
                     if (file_exists($oldPath)) {
                         @unlink($oldPath);
                     }
                 }
                 PosterService::set($key, null);
+
                 continue;
             }
 
@@ -153,7 +156,7 @@ class AdminController extends Controller
                 $file = $request->file("file_{$key}");
                 if ($file->isValid()) {
                     // Hapus file lama jika ada
-                    if (!empty($saved[$key]) && str_starts_with($saved[$key], '/uploads/posters/')) {
+                    if (! empty($saved[$key]) && str_starts_with($saved[$key], '/uploads/posters/')) {
                         $oldPath = public_path(ltrim($saved[$key], '/'));
                         if (file_exists($oldPath)) {
                             @unlink($oldPath);
@@ -163,7 +166,7 @@ class AdminController extends Controller
                     $isTypeVideo = ($slotInfo['type'] ?? '') === 'video';
                     if ($isTypeVideo) {
                         $ext = $file->getClientOriginalExtension() ?: 'mp4';
-                        $filename = "{$key}_" . time() . '_' . Str::random(6) . ".{$ext}";
+                        $filename = "{$key}_".time().'_'.Str::random(6).".{$ext}";
                         $file->move($uploadDir, $filename);
                     } else {
                         // Kompresi otomatis dan konversi ke WebP
@@ -171,6 +174,7 @@ class AdminController extends Controller
                     }
 
                     PosterService::set($key, "/uploads/posters/{$filename}");
+
                     continue;
                 }
             }
@@ -192,7 +196,7 @@ class AdminController extends Controller
                 $role = trim($item['role'] ?? '');
                 $text = trim($item['text'] ?? '');
                 $img = trim($item['img'] ?? '');
-                $isHidden = !empty($item['is_hidden']) && ($item['is_hidden'] === '1' || $item['is_hidden'] === 1 || $item['is_hidden'] === true);
+                $isHidden = ! empty($item['is_hidden']) && ($item['is_hidden'] === '1' || $item['is_hidden'] === 1 || $item['is_hidden'] === true);
 
                 // Cek upload foto avatar profil baru
                 if ($request->hasFile("file_testimonial_{$i}")) {
@@ -208,23 +212,31 @@ class AdminController extends Controller
                     $img = trim($request->input("url_testimonial_{$i}"));
                 }
 
-                if (!empty($name) || !empty($text)) {
+                if (! empty($name) || ! empty($text)) {
                     $processed[] = [
-                        'id'        => $item['id'] ?? ('testi_' . ($i + 1)),
-                        'name'      => $name ?: 'Pelanggan',
-                        'role'      => $role,
-                        'img'       => $img ?: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=400&auto=format&fit=crop',
-                        'text'      => $text,
+                        'id' => $item['id'] ?? ('testi_'.($i + 1)),
+                        'name' => $name ?: 'Pelanggan',
+                        'role' => $role,
+                        'img' => $img ?: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=400&auto=format&fit=crop',
+                        'text' => $text,
                         'is_hidden' => $isHidden,
                     ];
                 }
             }
 
-            if (!empty($processed)) {
+            if (! empty($processed)) {
                 TestimonialService::save($processed);
             }
         }
 
-        return redirect()->route('admin.dashboard')->with('success', 'Semua banner, video, dan komentar berhasil diperbarui!');
+        // Proses update link media sosial jika dikirim
+        if ($request->has('socials')) {
+            $inputSocials = $request->input('socials', []);
+            if (is_array($inputSocials)) {
+                SocialService::save($inputSocials);
+            }
+        }
+
+        return redirect()->route('admin.dashboard')->with('success', 'Semua banner, video, komentar, dan link sosial media berhasil diperbarui!');
     }
 }

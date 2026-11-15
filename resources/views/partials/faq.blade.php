@@ -1,5 +1,5 @@
 {{-- FAQ --}}
-<div class="max-w-6xl mx-auto px-4 sm:px-6 py-12">
+<div id="faq" class="scroll-mt-20 max-w-6xl mx-auto px-4 sm:px-6 py-12">
     <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-card">
         <h3 class="font-extrabold text-slate-900 text-lg">Pertanyaan Umum</h3>
         <div class="mt-4 divide-y divide-slate-200">

@@ -1,5 +1,5 @@
 {{-- FWA Wireless Packages --}}
-<section id="fwa-section">
+<section id="fwa-section" class="scroll-mt-20">
     <div class="container">
 
         <div class="section-title">

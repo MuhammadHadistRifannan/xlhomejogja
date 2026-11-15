@@ -1,5 +1,5 @@
-{{-- Sticky Navigation --}}
-<header class="sticky top-0 z-50 bg-white/90 backdrop-blur border-b border-slate-100">
+{{-- Sticky Fixed Navigation --}}
+<header class="fixed top-0 inset-x-0 z-50 bg-white/90 backdrop-blur border-b border-slate-100">
     <div class="max-w-6xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between">
         @php $logoUrl = \App\Services\PosterService::get('site_logo'); @endphp
         <div class="flex items-center gap-3">

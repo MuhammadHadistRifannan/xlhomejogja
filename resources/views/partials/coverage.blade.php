@@ -4,7 +4,7 @@
     $coverageBannerUrl = \App\Services\PosterService::get('coverage_banner');
 @endphp
 
-<section id="coverage-checker" class="relative py-16 bg-gradient-to-br from-blue-950 via-blue-900 to-cyan-700 overflow-hidden">
+<section id="coverage-checker" class="scroll-mt-20 relative py-16 bg-gradient-to-br from-blue-950 via-blue-900 to-cyan-700 overflow-hidden">
     <div class="absolute top-0 left-0 w-72 h-72 bg-cyan-400/20 blur-3xl rounded-full"></div>
     <div class="absolute bottom-0 right-0 w-72 h-72 bg-blue-500/20 blur-3xl rounded-full"></div>
 

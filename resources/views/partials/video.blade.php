@@ -5,7 +5,7 @@
 @endphp
 
 @if($showVideo1 || $showVideo2)
-<section id="video-highlight" class="py-16 bg-gradient-to-b from-[#04133b] via-[#071d5c] to-[#0a2b7a] overflow-hidden">
+<section id="video-highlight" class="scroll-mt-20 py-16 bg-gradient-to-b from-[#04133b] via-[#071d5c] to-[#0a2b7a] overflow-hidden">
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
         <div class="text-center mb-12">
             <p class="text-cyan-300 uppercase tracking-[4px] text-xs font-bold">XLHOME EXPERIENCE</p>

@@ -1,5 +1,5 @@
 {{-- Paket XLHOME --}}
-<section id="paket-xl">
+<section id="paket-xl" class="scroll-mt-20">
     <div class="container">
 
         {{-- Title --}}

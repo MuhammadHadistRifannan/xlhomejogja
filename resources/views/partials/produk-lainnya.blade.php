@@ -1,5 +1,5 @@
 {{-- Produk Kami Lainnya --}}
-<section id="produk-lainnya">
+<section id="produk-lainnya" class="scroll-mt-20">
     <div class="container">
         <div class="section-title">
             <h2>Produk Kami Lainnya</h2>

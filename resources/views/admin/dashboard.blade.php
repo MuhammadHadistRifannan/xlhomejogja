@@ -549,6 +549,67 @@
                 </div>
             </div>
 
+            {{-- Social Media Section --}}
+            <div class="mt-12 mb-8">
+                <div class="mb-4">
+                    <h2 class="text-xl font-black text-white flex items-center gap-2">
+                        <span class="text-sky-400">🔗</span>
+                        <span>Kelola Link Sosial Media Footer</span>
+                    </h2>
+                    <p class="text-slate-400 text-xs mt-1">Ubah link akun media sosial yang tampil di bagian footer website atau sembunyikan jika tidak digunakan.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    @foreach($socials as $sKey => $sItem)
+                        @php
+                            $sHidden = !empty($sItem['is_hidden']);
+                        @endphp
+                        <div id="social_card_{{ $sKey }}" class="bg-slate-950/60 border border-white/10 rounded-2xl p-5 hover:border-sky-400/40 transition duration-200 flex flex-col justify-between {{ $sHidden ? 'opacity-60 grayscale-[30%]' : '' }}">
+                            <input type="hidden" name="socials[{{ $sKey }}][is_hidden]" id="social_hide_input_{{ $sKey }}" value="{{ $sHidden ? '1' : '0' }}">
+
+                            <div>
+                                {{-- Card Header --}}
+                                <div class="flex items-center justify-between gap-2 mb-3">
+                                    <div class="flex items-center gap-2.5">
+                                        <div class="w-8 h-8 rounded-xl bg-white/10 border border-white/10 flex items-center justify-center text-white">
+                                            {!! \App\Services\SocialService::svg($sKey) !!}
+                                        </div>
+                                        <h3 class="font-extrabold text-sm text-white">{{ $sItem['label'] }}</h3>
+                                    </div>
+
+                                    {{-- Toggle Hide / Show Button --}}
+                                    <button type="button" onclick="toggleSocialVisibility('{{ $sKey }}')"
+                                            id="social_btn_vis_{{ $sKey }}"
+                                            title="Klik untuk tampilkan / sembunyikan di footer"
+                                            class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold transition cursor-pointer {{ $sHidden ? 'bg-rose-500/20 text-rose-300 border border-rose-500/40 hover:bg-rose-500/30' : 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 hover:bg-emerald-500/30' }}">
+                                        <span id="social_icon_vis_{{ $sKey }}">{!! $sHidden ? '🚫' : '👁️' !!}</span>
+                                        <span id="social_text_vis_{{ $sKey }}">{{ $sHidden ? 'Sembunyi' : 'Tampil' }}</span>
+                                    </button>
+                                </div>
+
+                                {{-- URL Input --}}
+                                <div class="space-y-1 mt-3">
+                                    <label class="block text-[11px] font-semibold text-slate-300">Link / URL {{ $sItem['label'] }}</label>
+                                    <input type="text" name="socials[{{ $sKey }}][url]" value="{{ $sItem['url'] }}"
+                                           placeholder="{{ $sKey === 'email' ? 'mailto:contoh@email.com' : 'https://...' }}"
+                                           class="w-full text-xs rounded-lg bg-slate-900/80 border border-white/10 px-3 py-2 text-white placeholder-slate-600 outline-none focus:ring-1 focus:ring-sky-400">
+                                </div>
+                            </div>
+
+                            @if(!empty($sItem['url']))
+                                <div class="mt-4 pt-3 border-t border-white/5 flex items-center justify-between text-[11px]">
+                                    <a href="{{ $sItem['url'] }}" target="_blank" rel="noopener noreferrer"
+                                       class="text-cyan-400 hover:text-cyan-300 inline-flex items-center gap-1 transition">
+                                        <span>Tes Buka Link</span>
+                                        <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                                    </a>
+                                </div>
+                            @endif
+                        </div>
+                    @endforeach
+                </div>
+            </div>
+
             {{-- Bottom Floating Bar --}}
             <div class="sticky bottom-4 mt-8 bg-slate-950/90 backdrop-blur-xl border border-white/10 rounded-2xl p-4 shadow-2xl flex items-center justify-between">
                 <span class="text-xs text-slate-400 hidden sm:inline">Perubahan disimpan langsung ke file data tanpa database.</span>
@@ -796,6 +857,32 @@
             </div>
         `;
         container.insertAdjacentHTML('beforeend', html);
+    }
+
+    function toggleSocialVisibility(key) {
+        const input = document.getElementById('social_hide_input_' + key);
+        const card = document.getElementById('social_card_' + key);
+        const btn = document.getElementById('social_btn_vis_' + key);
+        const icon = document.getElementById('social_icon_vis_' + key);
+        const text = document.getElementById('social_text_vis_' + key);
+
+        if (!input || !card || !btn) return;
+
+        const isCurrentlyHidden = input.value === '1';
+
+        if (isCurrentlyHidden) {
+            input.value = '0';
+            card.classList.remove('opacity-60', 'grayscale-[30%]');
+            btn.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold transition cursor-pointer bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 hover:bg-emerald-500/30';
+            if (icon) icon.textContent = '👁️';
+            if (text) text.textContent = 'Tampil';
+        } else {
+            input.value = '1';
+            card.classList.add('opacity-60', 'grayscale-[30%]');
+            btn.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold transition cursor-pointer bg-rose-500/20 text-rose-300 border border-rose-500/40 hover:bg-rose-500/30';
+            if (icon) icon.textContent = '🚫';
+            if (text) text.textContent = 'Sembunyi';
+        }
     }
     </script>
 
