@@ -7,7 +7,7 @@
         <div class="xl-feature-container">
             <div class="xl-feature-title-wrap">
                 <span class="xl-feature-mini">KEUNGGULAN LAYANAN</span>
-                <h2 class="xl-feature-title">XL SATU <span>Premium Internet Experience</span></h2>
+                <h2 class="xl-feature-title">XLHome <span>Premium Internet Experience</span></h2>
                 <p class="xl-feature-desc">Nikmati layanan internet rumah modern dengan koneksi cepat, stabil dan dukungan profesional untuk seluruh keluarga.</p>
             </div>
 

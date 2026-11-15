@@ -5,8 +5,8 @@
 
     <div class="max-w-5xl mx-auto px-4 relative z-10">
         <div class="text-center mb-10">
-            <h2 class="text-3xl sm:text-4xl font-extrabold text-white">Cek Coverage Area XL SATU</h2>
-            <p class="mt-3 text-blue-100 max-w-2xl mx-auto">Pastikan lokasi rumah kamu sudah terjangkau layanan internet XL SATU.</p>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-white">Cek Coverage Area XLHome</h2>
+            <p class="mt-3 text-blue-100 max-w-2xl mx-auto">Pastikan lokasi rumah kamu sudah terjangkau layanan internet XLHome.</p>
         </div>
 
         <div class="grid lg:grid-cols-2 gap-8 items-start">

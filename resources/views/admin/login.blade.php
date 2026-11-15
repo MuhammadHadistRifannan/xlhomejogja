@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex, nofollow, noarchive">
-    <title>Login CMS — XL SATU</title>
+    <title>Login CMS — XLHome</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -23,7 +23,7 @@
             <div class="inline-flex items-center gap-3 mb-4">
                 <div class="w-10 h-10 rounded-xl bg-brand-900 grid place-items-center text-white font-black text-sm">Xl</div>
                 <div class="w-[2px] h-6 bg-white/20"></div>
-                <div class="w-11 h-10 rounded-xl bg-emerald-500 grid place-items-center text-white font-black text-sm">Satu</div>
+                <div class="w-11 h-10 rounded-xl bg-emerald-500 grid place-items-center text-white font-black text-sm">Home</div>
             </div>
             <h1 class="text-2xl font-black text-white">Panel CMS Poster</h1>
             <p class="text-slate-400 text-xs mt-1">Masuk untuk mengelola banner &amp; poster landing page</p>

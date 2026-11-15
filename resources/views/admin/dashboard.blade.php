@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex, nofollow, noarchive">
-    <title>Dashboard CMS Poster — XL SATU</title>
+    <title>Dashboard CMS — XLHome</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
@@ -17,8 +17,8 @@
         <div class="flex items-center gap-3">
             <div class="w-8 h-8 rounded-lg bg-brand-900 grid place-items-center text-white font-black text-xs">Xl</div>
             <div class="w-[2px] h-5 bg-white/20"></div>
-            <div class="w-9 h-8 rounded-lg bg-emerald-500 grid place-items-center text-white font-black text-xs">Satu</div>
-            <span class="ml-2 font-bold text-sm tracking-wide text-cyan-300 hidden sm:inline">CMS Poster Manager</span>
+            <div class="w-9 h-8 rounded-lg bg-emerald-500 grid place-items-center text-white font-black text-xs">Home</div>
+            <span class="ml-2 font-bold text-sm tracking-wide text-cyan-300 hidden sm:inline">CMS Manager</span>
         </div>
 
         <div class="flex items-center gap-3">
@@ -113,7 +113,7 @@
                             <div id="preview_{{ $logoKey }}" class="flex items-center gap-2">
                                 <div class="w-9 h-9 rounded-md bg-brand-900 grid place-items-center text-white font-black text-xs">Xl</div>
                                 <div class="w-[2px] h-6 bg-slate-300"></div>
-                                <div class="w-10 h-9 rounded-md bg-emerald-500 grid place-items-center text-white font-black text-xs">Satu</div>
+                                <div class="w-10 h-9 rounded-md bg-emerald-500 grid place-items-center text-white font-black text-xs">Home</div>
                             </div>
                         @endif
                     </div>

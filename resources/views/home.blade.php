@@ -120,7 +120,7 @@ document.getElementById("btnCoverage")?.addEventListener("click", async () => {
             }),
         });
     } catch (err) { console.log(err); }
-    const message = `Halo Admin XL SATU\n\nSaya ingin cek coverage area.\n\nKota: ${city}\nAlamat: ${address}\nLatitude: ${currentLat}\nLongitude: ${currentLng}\nGoogle Maps: https://www.google.com/maps?q=${currentLat},${currentLng}\nStatus Coverage: ${coverageStatus}`;
+    const message = `Halo Admin XLHome\n\nSaya ingin cek coverage area.\n\nKota: ${city}\nAlamat: ${address}\nLatitude: ${currentLat}\nLongitude: ${currentLng}\nGoogle Maps: https://www.google.com/maps?q=${currentLat},${currentLng}\nStatus Coverage: ${coverageStatus}`;
     window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, "_blank");
 });
 

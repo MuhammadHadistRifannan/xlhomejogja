@@ -2,7 +2,7 @@
 <section id="video-highlight" class="py-16 bg-gradient-to-b from-[#04133b] via-[#071d5c] to-[#0a2b7a] overflow-hidden">
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
         <div class="text-center mb-12">
-            <p class="text-cyan-300 uppercase tracking-[4px] text-xs font-bold">XL SATU EXPERIENCE</p>
+            <p class="text-cyan-300 uppercase tracking-[4px] text-xs font-bold">XLHome EXPERIENCE</p>
             <h2 class="mt-3 text-3xl sm:text-5xl font-extrabold text-white leading-tight">
                 Internet Rumah Cepat <br>Untuk Semua Aktivitas
             </h2>

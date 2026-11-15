@@ -4,11 +4,11 @@
         @php $logoUrl = \App\Services\PosterService::get('site_logo'); @endphp
         <div class="flex items-center gap-4">
             @if($logoUrl)
-                <img src="{{ $logoUrl }}" alt="Logo XL SATU" class="h-10 w-auto object-contain max-w-[160px]">
+                <img src="{{ $logoUrl }}" alt="Logo XLHome" class="h-10 w-auto object-contain max-w-[160px]">
             @else
                 <div class="w-9 h-9 rounded-md bg-brand-900 grid place-items-center text-white font-black text-xs">Xl</div>
                 <div class="w-[2px] h-6 bg-slate-200"></div>
-                <div class="w-10 h-9 rounded-md bg-emerald-500 grid place-items-center text-white font-black text-xs">Satu</div>
+                <div class="w-10 h-9 rounded-md bg-emerald-500 grid place-items-center text-white font-black text-xs">Home</div>
             @endif
         </div>
         <button id="btnMenu"

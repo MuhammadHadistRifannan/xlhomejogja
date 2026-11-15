@@ -14,7 +14,7 @@
             <a href="#promo" class="text-white underline underline-offset-4">Lihat Promo Pelanggan →</a>
         </div>
 
-        <img src="https://i.imghippo.com/files/rot3442HQ.png" alt="XL SATU Hero" class="mt-8 max-w-full">
+        <img src="https://i.imghippo.com/files/rot3442HQ.png" alt="XLHome Hero" class="mt-8 max-w-full">
     </div>
 </section>
 

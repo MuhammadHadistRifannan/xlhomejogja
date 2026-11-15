@@ -9,7 +9,7 @@
                 <div class="flex items-center gap-4 mb-5">
                     <div class="w-14 h-14 rounded-2xl bg-white/10 backdrop-blur-xl border border-white/10 flex items-center justify-center">📡</div>
                     <div>
-                        <h3 class="text-2xl font-extrabold text-white">XL SATU</h3>
+                        <h3 class="text-2xl font-extrabold text-white">XLHome</h3>
                         <p class="text-cyan-300 text-sm">Internet Rumah Modern</p>
                     </div>
                 </div>
@@ -21,7 +21,7 @@
                     <a href="https://www.facebook.com/share/14yV5jpWqRa/" target="_blank" class="social-icon">
                         <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.5-3.88 3.78-3.88 1.1 0 2.25.2 2.25.2v2.47h-1.27c-1.25 0-1.64.77-1.64 1.56V12h2.8l-.45 2.89h-2.35v6.99A10 10 0 0 0 22 12Z"/></svg>
                     </a>
-                    <a href="https://www.instagram.com/xlsatufiberr" target="_blank" class="social-icon">
+                    <a href="https://www.instagram.com/xlhomefiberr" target="_blank" class="social-icon">
                         <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M7 2C4.24 2 2 4.24 2 7v10c0 2.76 2.24 5 5 5h10c2.76 0 5-2.24 5-5V7c0-2.76-2.24-5-5-5H7Zm10 2a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3h10Zm-5 3.5A5.5 5.5 0 1 0 17.5 13 5.51 5.51 0 0 0 12 7.5Zm0 2A3.5 3.5 0 1 1 8.5 13 3.5 3.5 0 0 1 12 9.5Zm5.75-3a1.25 1.25 0 1 0 1.25 1.25A1.25 1.25 0 0 0 17.75 6.5Z"/></svg>
                     </a>
                     <a href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer" class="social-icon">
@@ -36,7 +36,7 @@
 
         <div class="mt-14 pt-6 border-t border-white/10 text-center">
             <p class="text-slate-400 text-sm">
-                &copy; {{ date('Y') }} XL SATU Promo — All Rights Reserved &bull; 
+                &copy; {{ date('Y') }} XLHome Promo — All Rights Reserved &bull; 
                 <a href="{{ route('admin.login') }}" class="hover:text-cyan-400 transition ml-1 opacity-70 hover:opacity-100">Panel CMS</a>
             </p>
         </div>
