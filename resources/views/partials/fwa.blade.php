@@ -54,7 +54,6 @@
             </div>
         </div>
 
-        <img src="{{ \App\Services\PosterService::get('fwa_banner_2') }}" alt="Banner" class="w-full h-auto">
         <img src="{{ \App\Services\PosterService::get('fwa_banner_3') }}" alt="" class="w-full h-auto">
         <br>
 

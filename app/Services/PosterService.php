@@ -29,12 +29,6 @@ class PosterService
                 'description' => 'Banner promo 5G di bawah judul Paket Wireless.',
                 'default' => 'https://www.image2url.com/r2/default/images/1786349065971-dd18e28f-ff6e-43b8-baa7-f78936da8f3b.png',
             ],
-            'fwa_banner_2' => [
-                'label' => 'Banner Wireless FWA (Tengah 1)',
-                'section' => 'Paket FWA Wireless',
-                'description' => 'Banner promo di bawah paket bulanan FWA.',
-                'default' => 'https://www.image2url.com/r2/default/images/1791428508299-0056174c-c8b3-4608-a99e-dad4bd50d7fb.jpg',
-            ],
             'fwa_banner_3' => [
                 'label' => 'Banner Wireless FWA (Tengah 2)',
                 'section' => 'Paket FWA Wireless',
