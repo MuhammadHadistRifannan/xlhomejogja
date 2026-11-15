@@ -18,4 +18,5 @@ Route::post('/admin/logout', [AdminController::class, 'logout'])->name('admin.lo
 Route::middleware([SimpleAdminAuth::class])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/', [AdminController::class, 'dashboard'])->name('dashboard');
     Route::post('/posters', [AdminController::class, 'update'])->name('posters.update');
+    Route::post('/password', [AdminController::class, 'updatePassword'])->name('password.update');
 });

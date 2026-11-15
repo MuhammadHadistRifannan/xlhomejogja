@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Services\AdminAuthService;
 use App\Services\ImageOptimizerService;
 use App\Services\PosterService;
 use Illuminate\Http\Request;
@@ -22,7 +23,7 @@ class AdminController extends Controller
     }
 
     /**
-     * Proses autentikasi berbasis .env.
+     * Proses autentikasi berbasis AdminAuthService (Bcrypt / storage / .env).
      */
     public function login(Request $request)
     {
@@ -31,18 +32,44 @@ class AdminController extends Controller
             'password' => 'required|string',
         ]);
 
-        $validUser = env('ADMIN_USER', 'admin');
-        $validPass = env('ADMIN_PASSWORD', 'adminxlhome');
+        $username = $request->input('username');
+        $password = $request->input('password');
 
-        if ($request->input('username') === $validUser && $request->input('password') === $validPass) {
+        if (AdminAuthService::attempt($username, $password)) {
             $request->session()->regenerate();
             $request->session()->put('admin_authenticated', true);
-            $request->session()->put('admin_user', $validUser);
+            $request->session()->put('admin_user', $username);
 
             return redirect()->route('admin.dashboard')->with('success', 'Selamat datang di Panel CMS XL SATU.');
         }
 
         return back()->withInput($request->only('username'))->with('error', 'Username atau Password salah!');
+    }
+
+    /**
+     * Ubah kata sandi admin (Bcrypt).
+     */
+    public function updatePassword(Request $request)
+    {
+        $request->validate([
+            'current_password' => 'required|string',
+            'password' => 'required|string|min:8|confirmed',
+        ], [
+            'current_password.required' => 'Kata sandi saat ini wajib diisi.',
+            'password.required' => 'Kata sandi baru wajib diisi.',
+            'password.min' => 'Kata sandi baru minimal harus 8 karakter.',
+            'password.confirmed' => 'Konfirmasi kata sandi baru tidak cocok.',
+        ]);
+
+        $username = session('admin_user', 'admin');
+        $currentPass = $request->input('current_password');
+        $newPass = $request->input('password');
+
+        if (AdminAuthService::changePassword($username, $currentPass, $newPass)) {
+            return redirect()->route('admin.dashboard')->with('success', 'Kata sandi admin berhasil diperbarui.');
+        }
+
+        return back()->with('error', 'Kata sandi saat ini salah!');
     }
 
     /**
