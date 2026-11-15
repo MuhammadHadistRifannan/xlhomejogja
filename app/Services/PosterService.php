@@ -10,6 +10,13 @@ class PosterService
     public static function slots(): array
     {
         return [
+            'site_logo' => [
+                'label'       => 'Logo Website',
+                'section'     => 'Navbar / Header',
+                'description' => 'Logo yang tampil di navbar atas. Rekomendasi: PNG transparan, rasio horizontal (misal 200×60px).',
+                'default'     => '',   // kosong = pakai teks "Xl | Satu" bawaan
+                'is_logo'     => true,
+            ],
             'hero_banner' => [
                 'label' => 'Banner Promo Hero',
                 'section' => 'Hero Section',

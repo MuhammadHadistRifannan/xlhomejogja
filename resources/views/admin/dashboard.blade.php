@@ -95,9 +95,74 @@
         <form id="postersForm" method="POST" action="{{ route('admin.posters.update') }}" enctype="multipart/form-data">
             @csrf
 
+            {{-- Logo Section (full-width card) --}}
+            @php
+                $logoKey   = 'site_logo';
+                $logoSlot  = $slots[$logoKey];
+                $logoIsCustom = !empty($saved[$logoKey]);
+                $logoUrl   = $logoIsCustom ? $saved[$logoKey] : '';
+            @endphp
+            <div class="mb-6 bg-slate-950/60 border border-cyan-500/30 rounded-2xl p-5 hover:border-cyan-400/50 transition duration-200">
+                <div class="flex flex-col sm:flex-row sm:items-center gap-5">
+                    {{-- Preview logo --}}
+                    <div class="shrink-0 w-full sm:w-56 h-20 rounded-xl bg-white border border-white/10 flex items-center justify-center overflow-hidden">
+                        @if($logoUrl)
+                            <img src="{{ $logoUrl }}" id="preview_{{ $logoKey }}"
+                                 alt="Logo Preview" class="max-h-full max-w-full object-contain p-2">
+                        @else
+                            <div id="preview_{{ $logoKey }}" class="flex items-center gap-2">
+                                <div class="w-9 h-9 rounded-md bg-brand-900 grid place-items-center text-white font-black text-xs">Xl</div>
+                                <div class="w-[2px] h-6 bg-slate-300"></div>
+                                <div class="w-10 h-9 rounded-md bg-emerald-500 grid place-items-center text-white font-black text-xs">Satu</div>
+                            </div>
+                        @endif
+                    </div>
+
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-center gap-2 mb-1">
+                            <span class="text-[10px] uppercase tracking-wider font-extrabold px-2.5 py-0.5 rounded-full bg-cyan-400/10 text-cyan-300 border border-cyan-400/20">Navbar / Header</span>
+                            @if($logoIsCustom)
+                                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">Custom</span>
+                            @else
+                                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-800 text-slate-400 border border-white/5">Default (teks)</span>
+                            @endif
+                        </div>
+                        <h3 class="font-extrabold text-base text-white">{{ $logoSlot['label'] }}</h3>
+                        <p class="text-slate-400 text-xs mt-0.5 leading-relaxed mb-3">{{ $logoSlot['description'] }}</p>
+
+                        <div class="flex flex-col sm:flex-row gap-3">
+                            <div class="flex-1">
+                                <label class="block text-xs font-semibold text-slate-300 mb-1">Upload File Logo</label>
+                                <input type="file" name="file_{{ $logoKey }}" accept="image/*"
+                                       onchange="previewFile(event, 'preview_{{ $logoKey }}')"
+                                       class="w-full text-xs text-slate-400 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-cyan-500/20 file:text-cyan-300 hover:file:bg-cyan-500/30 file:cursor-pointer cursor-pointer">
+                            </div>
+                            <div class="flex-1">
+                                <label class="block text-xs font-semibold text-slate-300 mb-1">Atau Gunakan URL</label>
+                                <input type="url" name="url_{{ $logoKey }}"
+                                       value="{{ $logoIsCustom && !str_starts_with($saved[$logoKey], '/uploads/') ? $saved[$logoKey] : '' }}"
+                                       placeholder="https://..."
+                                       class="w-full text-xs rounded-lg bg-slate-900/80 border border-white/10 px-3 py-2 text-white placeholder-slate-600 outline-none focus:ring-1 focus:ring-cyan-400">
+                            </div>
+                        </div>
+
+                        @if($logoIsCustom)
+                            <div class="mt-3 pt-3 border-t border-white/5">
+                                <label class="flex items-center gap-2 cursor-pointer text-xs text-rose-300 hover:text-rose-200">
+                                    <input type="checkbox" name="reset_{{ $logoKey }}" value="1" class="rounded border-slate-700 text-rose-500 focus:ring-rose-500">
+                                    <span>Reset ke logo teks bawaan</span>
+                                </label>
+                            </div>
+                        @endif
+                    </div>
+                </div>
+            </div>
+
+            {{-- Poster & Banner Grid --}}
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
 
                 @foreach($slots as $key => $slot)
+                    @if(!empty($slot['is_logo'])) @continue @endif
                     @php
                         $isCustom = !empty($saved[$key]);
                         $currentUrl = $isCustom ? $saved[$key] : $slot['default'];
@@ -243,14 +308,24 @@
     <script>
     function previewFile(event, previewId) {
         const file = event.target.files[0];
-        if (file) {
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                const img = document.getElementById(previewId);
-                if (img) img.src = e.target.result;
-            };
-            reader.readAsDataURL(file);
-        }
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            const el = document.getElementById(previewId);
+            if (!el) return;
+            // Jika target adalah div (placeholder logo), ganti dengan <img>
+            if (el.tagName === 'DIV') {
+                const img = document.createElement('img');
+                img.id = previewId;
+                img.src = e.target.result;
+                img.alt = 'Logo Preview';
+                img.className = 'max-h-full max-w-full object-contain p-2';
+                el.parentNode.replaceChild(img, el);
+            } else {
+                el.src = e.target.result;
+            }
+        };
+        reader.readAsDataURL(file);
     }
     </script>
 
