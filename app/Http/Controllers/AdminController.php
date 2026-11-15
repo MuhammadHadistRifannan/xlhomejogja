@@ -102,13 +102,13 @@ class AdminController extends Controller
     {
         $slots = PosterService::slots();
 
-        // Validasi ukuran maks 2MB (2048 KB) dan tipe file gambar
+        // Validasi tipe file gambar, maks 64MB (server akan kompresi otomatis ke WebP)
         $validationRules = [];
         $validationMessages = [];
         foreach ($slots as $key => $slotInfo) {
-            $validationRules["file_{$key}"] = 'nullable|image|max:2048';
+            $validationRules["file_{$key}"] = 'nullable|image|max:65536';
             $validationMessages["file_{$key}.image"] = "File untuk {$slotInfo['label']} harus berupa gambar.";
-            $validationMessages["file_{$key}.max"] = "Ukuran gambar {$slotInfo['label']} tidak boleh lebih dari 2MB.";
+            $validationMessages["file_{$key}.max"] = "Ukuran gambar {$slotInfo['label']} tidak boleh lebih dari 64MB.";
         }
         $request->validate($validationRules, $validationMessages);
 
