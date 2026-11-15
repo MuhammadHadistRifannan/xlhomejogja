@@ -40,10 +40,10 @@ class PosterUploadTest extends TestCase
         @unlink(public_path(ltrim($savedUrl, '/')));
     }
 
-    public function test_uploading_image_exceeding_2mb_is_rejected(): void
+    public function test_uploading_image_exceeding_max_limit_is_rejected(): void
     {
-        // 2500 KB > 2048 KB (2MB)
-        $file = UploadedFile::fake()->image('huge.png', 1000, 1000)->size(2500);
+        // 70000 KB > 65536 KB (64MB)
+        $file = UploadedFile::fake()->image('huge.png', 1000, 1000)->size(70000);
 
         $response = $this->withSession(['admin_authenticated' => true])
             ->post(route('admin.posters.update'), [
