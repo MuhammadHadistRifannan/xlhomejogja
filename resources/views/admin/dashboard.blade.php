@@ -216,11 +216,138 @@
                 </div>
             </div>
 
+            {{-- Video Section --}}
+            <div class="mb-8">
+                <div class="mb-4">
+                    <h2 class="text-xl font-black text-white flex items-center gap-2">
+                        <span class="text-cyan-400">🎬</span>
+                        <span>Kelola Video Experience (9:16)</span>
+                    </h2>
+                    <p class="text-slate-400 text-xs mt-1">Atur file video vertikal dan gambar thumbnail/cover untuk kedua video di landing page.</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    @foreach([1, 2] as $vIndex)
+                        @php
+                            $vFileKey = "video_{$vIndex}_file";
+                            $vPosterKey = "video_{$vIndex}_poster";
+                            $vFileSlot = $slots[$vFileKey];
+                            $vPosterSlot = $slots[$vPosterKey];
+                            $vFileIsCustom = !empty($saved[$vFileKey]);
+                            $vPosterIsCustom = !empty($saved[$vPosterKey]);
+                            $vFileUrl = $vFileIsCustom ? $saved[$vFileKey] : $vFileSlot['default'];
+                            $vPosterUrl = $vPosterIsCustom ? $saved[$vPosterKey] : $vPosterSlot['default'];
+                        @endphp
+                        <div class="bg-slate-950/60 border border-blue-500/30 rounded-2xl p-5 hover:border-blue-400/50 transition duration-200 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between gap-2 mb-3">
+                                    <div class="flex items-center gap-2">
+                                        <span class="text-[10px] uppercase tracking-wider font-extrabold px-2.5 py-0.5 rounded-full bg-blue-400/10 text-blue-300 border border-blue-400/20">
+                                            Video Experience #{{ $vIndex }}
+                                        </span>
+                                        @if($vFileIsCustom || $vPosterIsCustom)
+                                            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">Custom</span>
+                                        @else
+                                            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-800 text-slate-400 border border-white/5">Default</span>
+                                        @endif
+                                    </div>
+                                </div>
+
+                                {{-- Video & Poster Previews side by side --}}
+                                <div class="grid grid-cols-2 gap-3 mb-4">
+                                    {{-- Video Player Preview --}}
+                                    <div class="flex flex-col">
+                                        <span class="text-[11px] font-semibold text-slate-300 mb-1">Preview Video</span>
+                                        <div class="relative rounded-xl overflow-hidden bg-slate-900 border border-white/10 aspect-[9/16] flex items-center justify-center">
+                                            <video id="preview_{{ $vFileKey }}" controls playsinline preload="metadata"
+                                                   poster="{{ $vPosterUrl }}"
+                                                   class="w-full h-full object-cover">
+                                                <source src="{{ $vFileUrl }}" type="video/mp4">
+                                            </video>
+                                        </div>
+                                    </div>
+
+                                    {{-- Poster Thumbnail Preview --}}
+                                    <div class="flex flex-col">
+                                        <span class="text-[11px] font-semibold text-slate-300 mb-1">Preview Thumbnail Cover</span>
+                                        <div class="relative rounded-xl overflow-hidden bg-slate-900 border border-white/10 aspect-[9/16] flex items-center justify-center">
+                                            <img src="{{ $vPosterUrl }}" id="preview_{{ $vPosterKey }}"
+                                                 alt="Cover Video {{ $vIndex }}" class="w-full h-full object-cover">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                {{-- Controls Video File --}}
+                                <div class="p-3.5 rounded-xl bg-slate-900/60 border border-white/5 space-y-2 mb-3">
+                                    <span class="text-xs font-bold text-white flex items-center gap-1.5">
+                                        <svg class="w-3.5 h-3.5 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                                        Sumber File Video
+                                    </span>
+                                    <div>
+                                        <label class="block text-[11px] text-slate-400 mb-1">Upload Video Baru (MP4/WebM maks 64MB)</label>
+                                        <input type="file" name="file_{{ $vFileKey }}" accept="video/mp4,video/webm,video/ogg"
+                                               onchange="previewVideo(event, 'preview_{{ $vFileKey }}')"
+                                               class="w-full text-xs text-slate-400 file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:text-[11px] file:font-bold file:bg-blue-500/20 file:text-blue-300 hover:file:bg-blue-500/30 file:cursor-pointer cursor-pointer">
+                                    </div>
+                                    <div>
+                                        <label class="block text-[11px] text-slate-400 mb-1">Atau Gunakan URL Video</label>
+                                        <input type="url" name="url_{{ $vFileKey }}"
+                                               value="{{ $vFileIsCustom && !str_starts_with($saved[$vFileKey], '/uploads/') ? $saved[$vFileKey] : '' }}"
+                                               placeholder="https://..."
+                                               class="w-full text-xs rounded-lg bg-slate-950/80 border border-white/10 px-3 py-1.5 text-white placeholder-slate-600 outline-none focus:ring-1 focus:ring-blue-400">
+                                    </div>
+                                    @if($vFileIsCustom)
+                                        <label class="flex items-center gap-1.5 cursor-pointer text-[11px] text-rose-300 hover:text-rose-200 pt-1">
+                                            <input type="checkbox" name="reset_{{ $vFileKey }}" value="1" class="rounded border-slate-700 text-rose-500 focus:ring-rose-500">
+                                            <span>Reset video ke bawaan</span>
+                                        </label>
+                                    @endif
+                                </div>
+
+                                {{-- Controls Thumbnail Poster --}}
+                                <div class="p-3.5 rounded-xl bg-slate-900/60 border border-white/5 space-y-2">
+                                    <span class="text-xs font-bold text-white flex items-center gap-1.5">
+                                        <svg class="w-3.5 h-3.5 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                                        Cover / Thumbnail Gambar
+                                    </span>
+                                    <div>
+                                        <label class="block text-[11px] text-slate-400 mb-1">Upload Thumbnail Baru (Gambar)</label>
+                                        <input type="file" name="file_{{ $vPosterKey }}" accept="image/*"
+                                               onchange="previewFile(event, 'preview_{{ $vPosterKey }}')"
+                                               class="w-full text-xs text-slate-400 file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:text-[11px] file:font-bold file:bg-cyan-500/20 file:text-cyan-300 hover:file:bg-cyan-500/30 file:cursor-pointer cursor-pointer">
+                                    </div>
+                                    <div>
+                                        <label class="block text-[11px] text-slate-400 mb-1">Atau Gunakan URL Thumbnail</label>
+                                        <input type="url" name="url_{{ $vPosterKey }}"
+                                               value="{{ $vPosterIsCustom && !str_starts_with($saved[$vPosterKey], '/uploads/') ? $saved[$vPosterKey] : '' }}"
+                                               placeholder="https://..."
+                                               class="w-full text-xs rounded-lg bg-slate-950/80 border border-white/10 px-3 py-1.5 text-white placeholder-slate-600 outline-none focus:ring-1 focus:ring-cyan-400">
+                                    </div>
+                                    @if($vPosterIsCustom)
+                                        <label class="flex items-center gap-1.5 cursor-pointer text-[11px] text-rose-300 hover:text-rose-200 pt-1">
+                                            <input type="checkbox" name="reset_{{ $vPosterKey }}" value="1" class="rounded border-slate-700 text-rose-500 focus:ring-rose-500">
+                                            <span>Reset thumbnail ke bawaan</span>
+                                        </label>
+                                    @endif
+                                </div>
+                            </div>
+                        </div>
+                    @endforeach
+                </div>
+            </div>
+
             {{-- Poster & Banner Grid --}}
+            <div class="mb-4">
+                <h2 class="text-xl font-black text-white flex items-center gap-2">
+                    <span class="text-cyan-400">🖼️</span>
+                    <span>Kelola Banner &amp; Poster Promo</span>
+                </h2>
+                <p class="text-slate-400 text-xs mt-1">Ubah banner promo hero, paket wireless FWA, dan promo spesial.</p>
+            </div>
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
 
                 @foreach($slots as $key => $slot)
-                    @if(!empty($slot['is_logo'])) @continue @endif
+                    @if(!empty($slot['is_logo']) || !empty($slot['is_video'])) @continue @endif
                     @php
                         $isCustom = !empty($saved[$key]);
                         $currentUrl = $isCustom ? $saved[$key] : $slot['default'];
@@ -364,6 +491,17 @@
     </div>
 
     <script>
+    function previewVideo(event, videoId) {
+        const file = event.target.files[0];
+        if (!file) return;
+        const video = document.getElementById(videoId);
+        if (video) {
+            const url = URL.createObjectURL(file);
+            video.src = url;
+            video.load();
+        }
+    }
+
     function previewFile(event, previewId) {
         const file = event.target.files[0];
         if (!file) return;

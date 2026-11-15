@@ -102,13 +102,20 @@ class AdminController extends Controller
     {
         $slots = PosterService::slots();
 
-        // Validasi tipe file gambar, maks 64MB (server akan kompresi otomatis ke WebP)
+        // Validasi tipe file gambar atau video, maks 64MB
         $validationRules = [];
         $validationMessages = [];
         foreach ($slots as $key => $slotInfo) {
-            $validationRules["file_{$key}"] = 'nullable|image|max:65536';
-            $validationMessages["file_{$key}.image"] = "File untuk {$slotInfo['label']} harus berupa gambar.";
-            $validationMessages["file_{$key}.max"] = "Ukuran gambar {$slotInfo['label']} tidak boleh lebih dari 64MB.";
+            $isTypeVideo = ($slotInfo['type'] ?? '') === 'video';
+            if ($isTypeVideo) {
+                $validationRules["file_{$key}"] = 'nullable|mimetypes:video/mp4,video/webm,video/ogg,video/quicktime|max:65536';
+                $validationMessages["file_{$key}.mimetypes"] = "File untuk {$slotInfo['label']} harus berupa video (MP4, WebM, QuickTime).";
+                $validationMessages["file_{$key}.max"] = "Ukuran video {$slotInfo['label']} tidak boleh lebih dari 64MB.";
+            } else {
+                $validationRules["file_{$key}"] = 'nullable|image|max:65536';
+                $validationMessages["file_{$key}.image"] = "File untuk {$slotInfo['label']} harus berupa gambar.";
+                $validationMessages["file_{$key}.max"] = "Ukuran gambar {$slotInfo['label']} tidak boleh lebih dari 64MB.";
+            }
         }
         $request->validate($validationRules, $validationMessages);
 
@@ -145,8 +152,15 @@ class AdminController extends Controller
                         }
                     }
 
-                    // Kompresi otomatis dan konversi ke WebP
-                    $filename = ImageOptimizerService::optimizeToWebp($file, $uploadDir, $key);
+                    $isTypeVideo = ($slotInfo['type'] ?? '') === 'video';
+                    if ($isTypeVideo) {
+                        $ext = $file->getClientOriginalExtension() ?: 'mp4';
+                        $filename = "{$key}_" . time() . '_' . Str::random(6) . ".{$ext}";
+                        $file->move($uploadDir, $filename);
+                    } else {
+                        // Kompresi otomatis dan konversi ke WebP
+                        $filename = ImageOptimizerService::optimizeToWebp($file, $uploadDir, $key);
+                    }
 
                     PosterService::set($key, "/uploads/posters/{$filename}");
                     continue;

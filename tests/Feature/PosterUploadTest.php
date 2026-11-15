@@ -52,4 +52,18 @@ class PosterUploadTest extends TestCase
 
         $response->assertSessionHasErrors(['file_hero_banner']);
     }
+
+    public function test_admin_can_update_video_file_and_url(): void
+    {
+        $response = $this->withSession(['admin_authenticated' => true])
+            ->post(route('admin.posters.update'), [
+                'url_video_1_file' => 'https://example.com/custom-video.mp4',
+            ]);
+
+        $response->assertRedirect(route('admin.dashboard'));
+        $this->assertEquals('https://example.com/custom-video.mp4', PosterService::get('video_1_file'));
+
+        // Reset
+        PosterService::set('video_1_file', null);
+    }
 }

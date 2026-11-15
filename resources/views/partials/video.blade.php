@@ -15,7 +15,7 @@
             <div class="relative rounded-[32px] overflow-hidden">
                 <video class="w-full aspect-[9/16] object-cover relative z-20" controls playsinline preload="metadata"
                        poster="{{ \App\Services\PosterService::get('video_1_poster') }}">
-                    <source src="https://files.catbox.moe/zh4n91.mp4" type="video/mp4">
+                    <source src="{{ \App\Services\PosterService::get('video_1_file') }}" type="video/mp4">
                 </video>
                 <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent z-30"></div>
             </div>
@@ -23,7 +23,7 @@
             <div class="relative rounded-[32px] overflow-hidden">
                 <video class="w-full aspect-[9/16] object-cover relative z-20" controls playsinline preload="metadata"
                        poster="{{ \App\Services\PosterService::get('video_2_poster') }}">
-                    <source src="https://files.catbox.moe/g4dulh.mp4" type="video/mp4">
+                    <source src="{{ \App\Services\PosterService::get('video_2_file') }}" type="video/mp4">
                 </video>
                 <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent z-30"></div>
             </div>
