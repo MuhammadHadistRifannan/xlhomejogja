@@ -5,8 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>XLHome — Solusi Internet Rumah & Hiburan</title>
     <meta name="description" content="Nikmati internet unlimited yang lebih kencang. Cek area, lihat promo, dan berlangganan sekarang." />
-    @php $faviconUrl = \App\Services\PosterService::get('site_logo') ?: '/favicon.ico'; @endphp
-    <link rel="icon" type="image/webp" href="{{ $faviconUrl }}">
+    @php
+        $faviconUrl = \App\Services\PosterService::get('site_favicon')
+            ?: \App\Services\PosterService::get('site_logo')
+            ?: '/favicon.ico';
+    @endphp
+    <link rel="icon" href="{{ $faviconUrl }}">
     <link rel="apple-touch-icon" href="{{ $faviconUrl }}">
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

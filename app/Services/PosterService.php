@@ -17,6 +17,13 @@ class PosterService
                 'default'     => '',   // kosong = pakai teks "Xl | Satu" bawaan
                 'is_logo'     => true,
             ],
+            'site_favicon' => [
+                'label'       => 'Favicon (Icon Tab Browser)',
+                'section'     => 'Navbar / Header',
+                'description' => 'Ikon kecil di tab browser & bookmark. Upload PNG transparan ukuran 32×32 atau 64×64px agar hasilnya bersih tanpa background.',
+                'default'     => '',
+                'is_logo'     => true,
+            ],
             'hero_banner' => [
                 'label' => 'Banner Promo Hero',
                 'section' => 'Hero Section',
